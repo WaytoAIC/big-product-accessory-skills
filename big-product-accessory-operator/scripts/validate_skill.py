@@ -181,6 +181,8 @@ def _validate_manifest_and_files(
         for path in sorted(root.rglob("*"), key=str):
             if path.is_symlink():
                 errors.append(f"symlink is not allowed in a skill package: {path.relative_to(root)}")
+            elif path.parent.name == "__pycache__" and path.suffix == ".pyc":
+                continue  # Python 跑过脚本就会生成，不算包内容
             elif path.is_file() and path.resolve() not in allowed:
                 errors.append(f"file is not covered by manifest whitelist: {path.relative_to(root)}")
     return allowed, bool(package.get("compatibility_package"))

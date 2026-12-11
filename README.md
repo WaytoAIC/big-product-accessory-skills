@@ -103,7 +103,7 @@ cd big-product-accessory-skills && ./install.sh --target codex
 
 `--target` 可以是 `codex`、`claude`、`openclaw`；`--dest 文件夹` 装到别处；`--dry-run` 只看不装。
 
-需要 Python 3.9 以上，导入报告、打分都不用装别的库。只有用领星自动拉报告时，才要 `pip install cryptography`。
+需要 Python 3.9 以上，导入报告、打分都不用装别的库。只有用领星自动拉报告，或者要跑自动测试（`python3 scripts/run_tests.py`）时，才要 `pip install cryptography`。
 
 ## 先试一个
 
@@ -141,7 +141,7 @@ An agent skill for finding accessory opportunities around products many people a
 
 For the TikTok Shop counterparts (accessory finder, and Amazon-to-TikTok validation), see [tiktok-shop-skills](https://github.com/WaytoAIC/tiktok-shop-skills).
 
-Install with `./install.sh --target codex|claude|openclaw`. Python 3.9+; `cryptography` is only needed for the optional LingXing ERP adapter. The demo data is made up. Tested on macOS and Linux, not on Windows.
+Install with `./install.sh --target codex|claude|openclaw`. Python 3.9+; `cryptography` is only needed for the optional LingXing ERP adapter and the test suite. The demo data is made up. Tested on macOS and Linux, not on Windows.
 
 ## 许可 License
 
