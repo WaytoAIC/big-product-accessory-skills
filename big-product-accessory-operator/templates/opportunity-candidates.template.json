@@ -1,0 +1,94 @@
+{
+  "contract_version": "1.0.0",
+  "run_id": "RUN-YYYY-WW-EXAMPLE",
+  "route": "Example Model 配件",
+  "source": "Amazon ABA",
+  "marketplace": "US",
+  "as_of": "2026-01-01",
+  "batch_scope": "ONE_QUALIFIED_ANCHOR",
+  "snapshot_path": "qualified-anchor.json",
+  "snapshot_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "candidates": [
+    {
+      "opportunity_id": "example-anchor-accessory",
+      "decision_scope": "ecosystem",
+      "qualified_anchor_ref": {
+        "qualified_anchor_id": "anchor-example-model-us-generation-1",
+        "artifact_path": "qualified-anchor.json",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "qualified_decision": "ADVANCE",
+        "score": 80,
+        "coverage": 100
+      },
+      "model_node_ids": [
+        "example-model-generation-1-us"
+      ],
+      "scoring_provenance": {
+        "input_path": "ecosystem-score-input.json",
+        "input_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "result_path": "ecosystem-score-result.json",
+        "result_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "run_id": "RUN-YYYY-WW-EXAMPLE",
+        "opportunity_id": "example-anchor-accessory",
+        "decision_scope": "ecosystem",
+        "decision": "HOLD"
+      },
+      "anchor_product": {
+        "anchor_id": "anchor-example-model-us-generation-1",
+        "name": "Example Brand Model",
+        "brand": "Example Brand",
+        "series": "Example Series",
+        "model": "Example Model",
+        "market_type": "AMAZON_NATIVE",
+        "anchor_asin_status": "UNKNOWN",
+        "anchor_asins": []
+      },
+      "accessory_keyword": "example model protective case",
+      "niche": "示例型号专用保护配件",
+      "problem_and_scenario": "用户在日常携带时需要防止示例型号表面受损。",
+      "compatibility_scope": [
+        "Example Model / US / Generation 1"
+      ],
+      "value_mechanism": [
+        "PROTECTION"
+      ],
+      "anchor_lifecycle_profile": {
+        "status": "UNKNOWN",
+        "evidence_ids": []
+      },
+      "official_accessory_gap": {
+        "status": "UNKNOWN",
+        "evidence_ids": []
+      },
+      "integration_surface": [
+        "outer-shell"
+      ],
+      "ecosystem_growth_signal": {
+        "status": "UNKNOWN",
+        "diagnostic_only": true,
+        "evidence_ids": []
+      },
+      "signal_summary": "示例信号，必须在实际运行中替换为带日期或数字的可核查事实。",
+      "signal_evidence_ids": [
+        "EV-REPLACE"
+      ],
+      "competitor_url": null,
+      "competitor_role": "NONE",
+      "competitor_role_evidence_ids": [],
+      "monthly_sales": null,
+      "research_decision": "HOLD",
+      "score": null,
+      "coverage": null,
+      "confidence": "LOW",
+      "initial_risks": [
+        "示例记录不可直接交接"
+      ],
+      "next_validation": "补齐真实 ABA 与兼容边界证据。",
+      "human_confirmation": {
+        "status": "PENDING",
+        "confirmed_by": null,
+        "confirmed_at": null
+      }
+    }
+  ]
+}

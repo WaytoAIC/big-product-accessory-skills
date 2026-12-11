@@ -1,0 +1,233 @@
+{
+  "skill": {
+    "name": "reddit-market-monitor",
+    "task_name": "{{task_id}}",
+    "task_name_cn": "{{hero_product}} 配件机会监控",
+    "language": "zh-CN"
+  },
+  "business_context": {
+    "market": "{{marketplace}}",
+    "category_focus": "{{hero_product}} 配件",
+    "primary_goal_cn": "持续验证配件痛点、购买意图、兼容困惑和竞品迁移信号",
+    "report_consumer_cn": "大单品配件选品责任人"
+  },
+  "setup_answers": {
+    "product_or_topic": "{{hero_product}} 配件",
+    "target_users": [
+      "UNKNOWN: define target users before enabling"
+    ],
+    "desired_outputs": [
+      "用户痛点",
+      "购买意图",
+      "兼容困惑",
+      "竞品迁移原因"
+    ],
+    "must_watch_subreddits": [
+      "r/{{primary_subreddit}}"
+    ],
+    "must_watch_keywords": [
+      "{{hero_product}} accessories"
+    ],
+    "report_frequency": "daily",
+    "report_timezone": "{{timezone}}"
+  },
+  "schedule": {
+    "timezone": "{{timezone}}",
+    "daily_digest_time": "17:00",
+    "weekly_report_day": "MON",
+    "weekly_report_time": "09:00"
+  },
+  "memory": {
+    "preference_memory_name": "reddit_monitor_preferences",
+    "preference_learning_enabled": true,
+    "ask_feedback_after_daily": true,
+    "soft_preference_confirmation_count": 2,
+    "archive_memory_name": "reddit_user_voice_archive",
+    "archive_theme_memory_name": "reddit_theme_memory",
+    "group_summary_memory_name": "reddit_group_summary_memory",
+    "theme_window_days": 7
+  },
+  "monitoring_defaults": {
+    "modes": [
+      "new",
+      "top",
+      "search"
+    ],
+    "top_period": "week",
+    "max_posts_per_subreddit_per_mode": 10,
+    "max_search_results_per_keyword": 10,
+    "max_comments_per_post": 20,
+    "require_comment_pull_for_high_priority_posts": true,
+    "dedupe_across_modes": true,
+    "dedupe_across_groups": false,
+    "cross_group_merge_same_permalink_in_archive": true
+  },
+  "curation_defaults": {
+    "include_signals": [
+      "pain_point",
+      "feature_request",
+      "buying_question",
+      "buying_intent",
+      "use_case",
+      "competitor_mention",
+      "comparison",
+      "workaround",
+      "objection",
+      "unmet_need",
+      "review_risk",
+      "support_confusion"
+    ],
+    "exclude_content": [
+      "memes",
+      "low_effort_jokes",
+      "irrelevant_politics",
+      "repost_without_new_information"
+    ],
+    "min_post_score_for_report": 65,
+    "min_voice_score_for_archive": 80,
+    "min_repeat_count_for_theme_upgrade": 2
+  },
+  "reporting": {
+    "output_language": "zh-CN",
+    "report_output_formats": [
+      "md"
+    ],
+    "ask_output_format_on_first_use": false,
+    "generate_group_reports_separately": true,
+    "generate_master_summary": false,
+    "rendering_preferences": {
+      "tables_first": true,
+      "signals_format": "table",
+      "action_items_format": "table",
+      "archive_entries_format": "table",
+      "shortlist_format": "table"
+    }
+  },
+  "archive": {
+    "enabled": true,
+    "output_path": "archives/reddit_user_voice_archive.md",
+    "append_mode": true,
+    "archive_by_group": true
+  },
+  "monitor_groups": [
+    {
+      "group_id": "{{task_id}}",
+      "group_name_cn": "{{hero_product}} 配件机会监控",
+      "enabled": false,
+      "priority": 5,
+      "report_mode": "separate",
+      "goal_cn": [
+        "验证可转为配件机会的重复痛点和购买意图"
+      ],
+      "report_focus_cn": [
+        "只把可定位的原声作为证据线索，不把单帖升级为市场结论"
+      ],
+      "archive_focus_cn": [
+        "具体场景、问题、购买顾虑、workaround 与兼容表达"
+      ],
+      "product_lines": [
+        "{{hero_product}} 配件"
+      ],
+      "target_users": [
+        "UNKNOWN: define target users before enabling"
+      ],
+      "subreddits": {
+        "core": [
+          {
+            "name": "r/{{primary_subreddit}}",
+            "priority": 5,
+            "note": "与目标大单品直接相关的核心社区"
+          }
+        ],
+        "scenario": [],
+        "adjacent": [],
+        "competitor": [],
+        "watchlist": []
+      },
+      "keywords": {
+        "category": [
+          "{{hero_product}} accessories"
+        ],
+        "pain_points": [
+          "{{hero_product}} problem"
+        ],
+        "feature_requests": [
+          "{{hero_product}} wish need"
+        ],
+        "use_cases": [
+          "{{hero_product}} use case"
+        ],
+        "buying_intent": [
+          "best {{hero_product}} accessories"
+        ],
+        "competitor_keywords": []
+      },
+      "curation_overrides": {
+        "include_signals": [
+          "pain_point",
+          "feature_request",
+          "buying_intent",
+          "comparison",
+          "workaround",
+          "objection",
+          "unmet_need"
+        ],
+        "exclude_content": [
+          "memes",
+          "low_effort_jokes"
+        ],
+        "min_post_score_for_report": 65
+      },
+      "archive_overrides": {
+        "min_voice_score_for_archive": 80
+      }
+    }
+  ],
+  "integration_metadata": {
+    "contract_version": "3.0.0",
+    "downstream_skill": "reddit-market-monitor",
+    "downstream_contract_version": "1.3.0",
+    "contract_checked_as_of": "2026-07-17",
+    "opportunity_id": "{{opportunity_id}}",
+    "hypothesis_id": null,
+    "sku_id": null,
+    "external_action_status": "NOT_AUTHORIZED",
+    "adapter_may_assign_decision": false,
+    "evidence_projection_required_fields": [
+      "opportunity_id",
+      "hypothesis_id",
+      "evidence_id",
+      "sku_id",
+      "claim_id",
+      "claim_type",
+      "statement",
+      "evidence_level",
+      "evidence_type",
+      "source_family",
+      "source_name",
+      "independence_key",
+      "origin_system",
+      "provider_adapter",
+      "observation_id",
+      "stage_allocation",
+      "market_evidence_eligible",
+      "marketplace",
+      "entity_or_query",
+      "published_at",
+      "observed_at",
+      "verified_at",
+      "retrieved_at",
+      "as_of",
+      "sample_size",
+      "method",
+      "locator",
+      "citation",
+      "raw_reference",
+      "limitations",
+      "confidence",
+      "conflict_group_id",
+      "conflict_status"
+    ],
+    "single_voc_record_maximum_level": "E1"
+  }
+}

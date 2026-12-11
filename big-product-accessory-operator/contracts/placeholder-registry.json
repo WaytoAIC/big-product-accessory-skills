@@ -1,0 +1,68 @@
+{
+  "contract_version": "2.0.0",
+  "syntax": "{{name}}",
+  "unknown_placeholder_policy": "error",
+  "unresolved_placeholder_policy": "error",
+  "placeholders": {
+    "task_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "description": "下游任务的小写短横线 slug"
+    },
+    "opportunity_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "description": "选品机会的稳定唯一标识"
+    },
+    "hero_product": {
+      "type": "string",
+      "min_length": 2,
+      "description": "具体大单品、型号、系列或平台名"
+    },
+    "marketplace": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}$",
+      "description": "Amazon 站点两位代码，例如 US、JP、DE"
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$",
+      "description": "ISO 4217 币种代码，例如 USD"
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date",
+      "description": "证据截止日期，YYYY-MM-DD"
+    },
+    "timezone": {
+      "type": "string",
+      "pattern": "^(?:UTC|[A-Za-z_]+(?:/[A-Za-z0-9_+.-]+)+)$",
+      "description": "IANA 时区，例如 Asia/Shanghai"
+    },
+    "primary_subreddit": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_]{2,21}$",
+      "description": "不带 r/ 前缀的 subreddit 名"
+    },
+    "asin_1": {
+      "type": "string",
+      "pattern": "^[A-Z0-9]{10}$",
+      "description": "第一个 Amazon ASIN"
+    },
+    "asin_2": {
+      "type": "string",
+      "pattern": "^[A-Z0-9]{10}$",
+      "description": "第二个 Amazon ASIN，必须与 asin_1 不同"
+    },
+    "owner": {
+      "type": "string",
+      "min_length": 1,
+      "description": "任务或决策责任人"
+    },
+    "review_date": {
+      "type": "string",
+      "format": "date",
+      "description": "下一次复盘日期，YYYY-MM-DD"
+    }
+  }
+}

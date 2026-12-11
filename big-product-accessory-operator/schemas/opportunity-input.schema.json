@@ -1,0 +1,747 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://waytoaic.com/schemas/big-product-accessory-opportunity-input-v3.json",
+  "title": "Big Product Accessory Opportunity Input",
+  "description": "Canonical v3 input consumed by score_opportunity.py. Missing scores are explicit null values, fixture evidence is non-scoreable, and ABA observations are allocated to exactly one formal stage.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "run_id",
+    "decision_scope",
+    "opportunity_id",
+    "hero_product",
+    "marketplace",
+    "currency",
+    "as_of",
+    "timezone",
+    "owner",
+    "review_date",
+    "evidence",
+    "cards",
+    "gates"
+  ],
+  "properties": {
+    "contract_version": {
+      "const": "3.0.0"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": ".*\\S.*"
+    },
+    "decision_scope": {
+      "enum": [
+        "anchor",
+        "ecosystem",
+        "sku"
+      ]
+    },
+    "opportunity_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "hero_product": {
+      "$ref": "#/$defs/heroProduct"
+    },
+    "context_binding": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "anchor_candidate_id",
+        "model_tree_sha256",
+        "selected_model_node_ids"
+      ],
+      "properties": {
+        "anchor_candidate_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "model_tree_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "selected_model_node_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          }
+        }
+      }
+    },
+    "marketplace": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}$"
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date"
+    },
+    "timezone": {
+      "type": "string",
+      "pattern": "^(?:UTC|[A-Za-z_]+(?:/[A-Za-z0-9_+.-]+)+)$"
+    },
+    "owner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "review_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidence"
+      }
+    },
+    "cards": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "anchor",
+        "ecosystem",
+        "sku"
+      ],
+      "properties": {
+        "anchor": {
+          "$ref": "#/$defs/anchorCard"
+        },
+        "ecosystem": {
+          "$ref": "#/$defs/ecosystemCard"
+        },
+        "sku": {
+          "$ref": "#/$defs/skuCard"
+        }
+      }
+    },
+    "gates": {
+      "$ref": "#/$defs/gates"
+    }
+  },
+  "$defs": {
+    "heroProduct": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "market_type",
+        "compatibility_scope"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2
+        },
+        "brand": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "model": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "series": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "market_type": {
+          "enum": [
+            "AMAZON_NATIVE",
+            "HYBRID",
+            "EXTERNAL"
+          ]
+        },
+        "compatibility_scope": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "level",
+        "claim_type",
+        "evidence_type",
+        "source",
+        "source_family",
+        "independence_key",
+        "origin_system",
+        "provider_adapter",
+        "observation_id",
+        "stage_allocation",
+        "market_evidence_eligible",
+        "observed_at",
+        "marketplace",
+        "entity_or_query",
+        "claim_id",
+        "conflict_status",
+        "claim"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*$"
+        },
+        "level": {
+          "enum": [
+            "E0",
+            "E1",
+            "E2",
+            "E3",
+            "E4"
+          ]
+        },
+        "claim_type": {
+          "enum": [
+            "FACT",
+            "INFERENCE",
+            "HYPOTHESIS"
+          ]
+        },
+        "evidence_type": {
+          "enum": [
+            "official_spec",
+            "amazon_demand",
+            "installed_base",
+            "voc",
+            "trend",
+            "traffic",
+            "supply",
+            "prototype",
+            "compatibility",
+            "unit_economics",
+            "risk",
+            "pilot_result",
+            "other"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_family": {
+          "type": "string",
+          "minLength": 1
+        },
+        "independence_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "origin_system": {
+          "type": "string",
+          "minLength": 1
+        },
+        "provider_adapter": {
+          "type": "string",
+          "minLength": 1
+        },
+        "observation_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "stage_allocation": {
+          "enum": [
+            "DISCOVERY_ONLY",
+            "ANCHOR_ONLY",
+            "ECOSYSTEM_ONLY",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "market_evidence_eligible": {
+          "type": "boolean"
+        },
+        "observed_at": {
+          "type": "string",
+          "format": "date"
+        },
+        "marketplace": {
+          "type": "string",
+          "pattern": "^(?:[A-Z]{2}|GLOBAL)$"
+        },
+        "entity_or_query": {
+          "type": "string",
+          "minLength": 1
+        },
+        "claim_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*$"
+        },
+        "conflict_group_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "default": null
+        },
+        "conflict_status": {
+          "enum": [
+            "NONE",
+            "UNRESOLVED",
+            "RESOLVED"
+          ],
+          "default": "NONE"
+        },
+        "claim": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locator": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "spec_or_batch_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "time_window_end": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "verified_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "citation": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "method": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "test_or_quote_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "conflict_group_id": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "conflict_group_id"
+            ]
+          },
+          "then": {
+            "properties": {
+              "conflict_status": {
+                "enum": [
+                  "UNRESOLVED",
+                  "RESOLVED"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "conflict_status": {
+                "enum": [
+                  "UNRESOLVED",
+                  "RESOLVED"
+                ]
+              }
+            },
+            "required": [
+              "conflict_status"
+            ]
+          },
+          "then": {
+            "required": [
+              "conflict_group_id"
+            ],
+            "properties": {
+              "conflict_group_id": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "dimension": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "evidence_refs"
+      ],
+      "properties": {
+        "value": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 4
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*$"
+          },
+          "uniqueItems": true
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "anchorCard": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dimensions"
+      ],
+      "properties": {
+        "dimensions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "identity",
+            "demand",
+            "model_search",
+            "lifecycle",
+            "usage_community",
+            "accessory_propensity"
+          ],
+          "properties": {
+            "identity": {
+              "$ref": "#/$defs/dimension"
+            },
+            "demand": {
+              "$ref": "#/$defs/dimension"
+            },
+            "model_search": {
+              "$ref": "#/$defs/dimension"
+            },
+            "lifecycle": {
+              "$ref": "#/$defs/dimension"
+            },
+            "usage_community": {
+              "$ref": "#/$defs/dimension"
+            },
+            "accessory_propensity": {
+              "$ref": "#/$defs/dimension"
+            }
+          }
+        }
+      }
+    },
+    "ecosystemCard": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dimensions"
+      ],
+      "properties": {
+        "dimensions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "accessory_search",
+            "commercial_proof",
+            "repeated_unmet_need",
+            "third_party_openness",
+            "contestability",
+            "timing"
+          ],
+          "properties": {
+            "accessory_search": {
+              "$ref": "#/$defs/dimension"
+            },
+            "commercial_proof": {
+              "$ref": "#/$defs/dimension"
+            },
+            "repeated_unmet_need": {
+              "$ref": "#/$defs/dimension"
+            },
+            "third_party_openness": {
+              "$ref": "#/$defs/dimension"
+            },
+            "contestability": {
+              "$ref": "#/$defs/dimension"
+            },
+            "timing": {
+              "$ref": "#/$defs/dimension"
+            }
+          }
+        }
+      }
+    },
+    "skuCard": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dimensions"
+      ],
+      "properties": {
+        "dimensions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "pain_purchase_intent",
+            "solution_value",
+            "compatibility_control",
+            "prototype_ux",
+            "supply_quality",
+            "unit_economics",
+            "risk_readiness",
+            "listing_clarity"
+          ],
+          "properties": {
+            "pain_purchase_intent": {
+              "$ref": "#/$defs/dimension"
+            },
+            "solution_value": {
+              "$ref": "#/$defs/dimension"
+            },
+            "compatibility_control": {
+              "$ref": "#/$defs/dimension"
+            },
+            "prototype_ux": {
+              "$ref": "#/$defs/dimension"
+            },
+            "supply_quality": {
+              "$ref": "#/$defs/dimension"
+            },
+            "unit_economics": {
+              "$ref": "#/$defs/dimension"
+            },
+            "risk_readiness": {
+              "$ref": "#/$defs/dimension"
+            },
+            "listing_clarity": {
+              "$ref": "#/$defs/dimension"
+            }
+          }
+        }
+      }
+    },
+    "gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "NOT_APPLICABLE"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "notes"
+            ],
+            "properties": {
+              "notes": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      ],
+      "required": [
+        "code",
+        "status",
+        "evidence_refs"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]+$"
+        },
+        "status": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "UNKNOWN",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*$"
+          },
+          "uniqueItems": true
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "executionGate": {
+      "type": "object",
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "NOT_APPLICABLE"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "notes"
+            ],
+            "properties": {
+              "notes": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      ],
+      "required": [
+        "status",
+        "evidence_refs"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "UNKNOWN",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*$"
+          },
+          "uniqueItems": true
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "gates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hard_vetoes",
+        "conditional_holds",
+        "execution"
+      ],
+      "properties": {
+        "hard_vetoes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/gate"
+          }
+        },
+        "conditional_holds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/gate"
+          }
+        },
+        "execution": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "prototype_ux",
+            "compatibility_control",
+            "unit_economics",
+            "risk_readiness"
+          ],
+          "properties": {
+            "prototype_ux": {
+              "$ref": "#/$defs/executionGate"
+            },
+            "compatibility_control": {
+              "$ref": "#/$defs/executionGate"
+            },
+            "unit_economics": {
+              "$ref": "#/$defs/executionGate"
+            },
+            "risk_readiness": {
+              "$ref": "#/$defs/executionGate"
+            }
+          }
+        }
+      }
+    }
+  }
+}

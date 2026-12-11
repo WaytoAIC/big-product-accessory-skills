@@ -1,0 +1,293 @@
+{
+  "contract_version": "3.0.0",
+  "contract_name": "aba-us-weekly-anchor-discovery",
+  "purpose": "Generate reviewable anchor-product candidates from official Amazon Brand Analytics weekly Search Terms reports without allowing discovery seeds, missing data, conflicts, or duplicate provider exports to become market evidence.",
+  "marketplace": "US",
+  "report_input": {
+    "origin_system": "amazon_brand_analytics_search_terms",
+    "report_name": "Search Terms",
+    "cadence": "WEEKLY",
+    "accepted_file_formats": [
+      "CSV",
+      "XLSX"
+    ],
+    "accepted_file_extensions": [
+      ".csv",
+      ".xlsx"
+    ],
+    "minimum_fields": [
+      "search_term",
+      "search_frequency_rank",
+      "report_period"
+    ],
+    "required_tabular_headers": [
+      "search_term",
+      "search_frequency_rank"
+    ],
+    "report_period_input": "EXPLICIT_WEEK_ARGUMENT_PLUS_VERIFIABLE_SOURCE_BINDING",
+    "embedded_report_period_policy": {
+      "required_for_manual_export": true,
+      "verified_provider_metadata_allowed": true,
+      "accepted_bindings": [
+        "ISO_WEEK_KEY",
+        "ISO_DATE_WITHIN_WEEK",
+        "ISO_DATE_RANGE_MATCHING_WEEK",
+        "PERIOD_START_MATCHING_MONDAY",
+        "PERIOD_END_MATCHING_SUNDAY"
+      ],
+      "cadence_label_without_date_is_sufficient": false,
+      "mismatch_action": "REJECT_SNAPSHOT"
+    },
+    "one_report_period_per_snapshot": true,
+    "raw_bytes_sha256_required": true,
+    "raw_file_retention_required": true,
+    "provider_adapters": [
+      {
+        "provider_adapter": "lingxing_erp_openapi",
+        "mode": "AUTOMATED_PULL",
+        "preferred_when_configured": true
+      },
+      {
+        "provider_adapter": "manual_official_export",
+        "mode": "FILE_UPLOAD_FALLBACK",
+        "preferred_when_configured": false
+      }
+    ],
+    "provider_adapter_changes_origin_system": false
+  },
+  "header_aliases": {
+    "report_period": [
+      "report period",
+      "reporting period",
+      "week",
+      "week key",
+      "报告周期",
+      "报告周"
+    ],
+    "period_start": [
+      "report start date",
+      "report period start",
+      "week start date",
+      "start date",
+      "data start time",
+      "数据开始时间",
+      "开始日期"
+    ],
+    "period_end": [
+      "report end date",
+      "report period end",
+      "week end date",
+      "end date",
+      "data end time",
+      "数据结束时间",
+      "结束日期"
+    ]
+  },
+  "ingestion_state_machine": {
+    "states": [
+      "MISSING_SNAPSHOT",
+      "ACCEPTED",
+      "IDEMPOTENT_REPLAY",
+      "CONFLICT",
+      "QUARANTINED"
+    ],
+    "initial_state": "MISSING_SNAPSHOT",
+    "definitions": {
+      "MISSING_SNAPSHOT": "The expected US weekly report is absent or unreadable. No row, score, candidate, or negative market claim may be synthesized.",
+      "ACCEPTED": "The raw file is new for the report period, its SHA256 is recorded, required headers are present, and its row count is not below the four-week completeness threshold.",
+      "IDEMPOTENT_REPLAY": "The report period and raw-file SHA256 exactly match a previously accepted snapshot. Processing is a no-op and must reuse the prior snapshot identity.",
+      "CONFLICT": "The same report period has a different raw-file SHA256, or normalized rows disagree for the same canonical observation. Files remain separate and no automatic merge or averaging is allowed.",
+      "QUARANTINED": "A present file is isolated from candidate generation because its row count is below 70 percent of the previous four accepted weeks' median or a structural validation rule fails."
+    },
+    "terminal_without_human_resolution": [
+      "MISSING_SNAPSHOT",
+      "CONFLICT",
+      "QUARANTINED"
+    ],
+    "candidate_generation_allowed_states": [
+      "ACCEPTED"
+    ]
+  },
+  "idempotency_and_conflict": {
+    "report_period_key_template": "US:WEEKLY:{period_start}:{period_end}",
+    "idempotency_key_template": "aba-us-weekly:{report_period_key}:sha256:{raw_sha256}",
+    "sha256_scope": "EXACT_RAW_FILE_BYTES_BEFORE_PARSE",
+    "same_period_same_sha256": "IDEMPOTENT_REPLAY",
+    "same_period_different_sha256": "CONFLICT",
+    "same_sha256_different_period": "QUARANTINED",
+    "same_observation_different_normalized_values": "CONFLICT",
+    "conflict_resolution": "HUMAN_REVIEW_REQUIRED",
+    "automatic_merge": false,
+    "automatic_average": false,
+    "overwrite_prior_snapshot": false
+  },
+  "limits": {
+    "max_provider_gzip_bytes": 1073741824,
+    "max_provider_uncompressed_bytes": 8589934592,
+    "max_provider_click_rows": 15000000,
+    "max_provider_search_terms": 5000000,
+    "max_provider_json_object_bytes": 1048576,
+    "max_provider_compression_ratio": 200
+  },
+  "quality_quarantine": {
+    "comparison_window": "PREVIOUS_FOUR_ACCEPTED_WEEKS",
+    "baseline_metric": "MEDIAN_ROW_COUNT",
+    "minimum_row_count_ratio": 0.7,
+    "comparison": "CURRENT_ROW_COUNT_GREATER_THAN_OR_EQUAL_TO_BASELINE_TIMES_RATIO",
+    "insufficient_history_policy": "ACCEPT_WITH_QUALITY_FLAG",
+    "below_threshold_state": "QUARANTINED",
+    "quarantined_market_evidence_eligible": false,
+    "partial_rows_may_be_retained_for_audit": true,
+    "partial_rows_may_generate_candidates": false
+  },
+  "missing_value_policy": {
+    "machine_value": null,
+    "status": "MISSING",
+    "missing_is_zero": false,
+    "missing_is_negative_evidence": false,
+    "imputation_allowed": false,
+    "required_action": "Record the missing field or missing report and request the smallest reproducible re-export."
+  },
+  "observation_identity": {
+    "canonical_observation_id_template": "amazon_aba:US:{period_end}:{normalized_search_term}",
+    "provider_adapter_is_not_identity": true,
+    "same_origin_observation_across_csv_xlsx_or_adapters_is_one_observation": true,
+    "independence_key_must_equal_observation_id": true,
+    "duplicate_observation_counting": "COUNT_ONCE_PER_REPORT_WEEK"
+  },
+  "stage_allocation": {
+    "field": "stage_allocation",
+    "allowed_values": [
+      "DISCOVERY_ONLY",
+      "ANCHOR_ONLY",
+      "ECOSYSTEM_ONLY"
+    ],
+    "exactly_one_value_required": true,
+    "same_observation_may_appear_in_multiple_stages": false,
+    "DISCOVERY_ONLY": {
+      "scoreable": false,
+      "market_evidence_eligible": false
+    },
+    "ANCHOR_ONLY": {
+      "allowed_target": "anchor",
+      "forbidden_targets": [
+        "ecosystem",
+        "sku"
+      ]
+    },
+    "ECOSYSTEM_ONLY": {
+      "allowed_target": "ecosystem",
+      "forbidden_targets": [
+        "anchor",
+        "sku"
+      ]
+    }
+  },
+  "anchor_score_projection": {
+    "eligible_stage": "ANCHOR_ONLY",
+    "requires_positive_search_frequency_rank": true,
+    "source": "Amazon Brand Analytics Search Terms",
+    "source_family": "Amazon market data",
+    "observed_at_from": "report_period.period_end",
+    "marketplace_from": "snapshot.marketplace",
+    "entity_or_query_from": "observation.normalized_search_term",
+    "time_window_end_from": "report_period.period_end",
+    "citation_from": "observation.observation_id",
+    "locator_from": "observation.observation_id",
+    "claim_template": "Amazon ABA weekly search-frequency rank for \"{normalized_search_term}\" was {search_frequency_rank} for the week ending {period_end}."
+  },
+  "recurrence_gate": {
+    "window_type": "LAST_COMPLETED_REPORT_WEEKS",
+    "lookback_weeks": 4,
+    "minimum_distinct_matching_weeks": 3,
+    "same_week_duplicate_exports_count_once": true,
+    "eligible_ingestion_states": [
+      "ACCEPTED"
+    ],
+    "excluded_ingestion_states": [
+      "MISSING_SNAPSHOT",
+      "IDEMPOTENT_REPLAY",
+      "CONFLICT",
+      "QUARANTINED"
+    ],
+    "missing_week_counts_as_observation": false,
+    "conflicted_week_counts_as_observation": false
+  },
+  "candidate_pipeline": {
+    "machine_candidate_limit": 30,
+    "machine_candidate_minimum": 0,
+    "force_fill_machine_limit": false,
+    "review_candidate_limit": 10,
+    "review_candidate_minimum": 0,
+    "selection_order": [
+      "deterministic_rank",
+      "stage_allocation",
+      "review_mix"
+    ],
+    "generic_category_is_not_anchor": true,
+    "candidate_identity_requires_one_of": [
+      "model",
+      "series",
+      "platform"
+    ]
+  },
+  "review_mix": {
+    "target_direct_anchor": 6,
+    "target_reverse_compatibility": 4,
+    "maximum_direct_anchor": 6,
+    "maximum_reverse_compatibility": 4,
+    "total_limit": 10,
+    "force_exact_total": false,
+    "backfill_policy": "DO_NOT_BACKFILL",
+    "insufficient_direct_policy": "LEAVE_SLOT_EMPTY",
+    "insufficient_reverse_policy": "LEAVE_SLOT_EMPTY",
+    "candidate_minimum_requirements": [
+      "specific model, series, or platform",
+      "at least one current accepted ABA observation",
+      "all supporting observations share exactly one stage allocation",
+      "no unresolved snapshot conflict",
+      "market_evidence_eligible is true"
+    ],
+    "new_candidate_policy": "ALLOW_WITH_NEW_LABEL",
+    "recurrence_is_ranking_bonus": false,
+    "direct_channel": "DIRECT_ANCHOR",
+    "reverse_channel": "REVERSE_COMPATIBILITY"
+  },
+  "candidate_time_state": {
+    "ordered_states": [
+      "SEED_ONLY",
+      "ABA_OBSERVED",
+      "ENTITY_RESOLVED",
+      "REPEAT_OBSERVED",
+      "VALIDATION_READY"
+    ],
+    "repeat_observed_rule": "AT_LEAST_THREE_DISTINCT_ACCEPTED_WEEKS_IN_LATEST_FOUR",
+    "first_week_output_label": "NEW",
+    "absence_label": "not_observed_in_report",
+    "absence_means_zero_demand": false
+  },
+  "fixture_and_seed_policy": {
+    "allowed_usage": "DISCOVERY_PROMPT_AND_REGRESSION_ONLY",
+    "required_evidence_level": "E0",
+    "required_stage_allocation": "DISCOVERY_ONLY",
+    "required_market_evidence_eligible": false,
+    "fixture_may_satisfy_recurrence_gate": false,
+    "fixture_may_enter_machine_candidates": false,
+    "fixture_may_enter_review_batch": false,
+    "fixture_may_score_or_clear_gate": false
+  },
+  "artifacts": {
+    "snapshot_schema": "../schemas/aba-snapshot.schema.json",
+    "candidate_schema": "../schemas/anchor-candidates.schema.json",
+    "human_anchor_selection_schema": "../schemas/human-anchor-selection.schema.json",
+    "anchor_identity_resolution_schema": "../schemas/anchor-identity-resolution.schema.json",
+    "human_anchor_evidence_review_schema": "../schemas/human-anchor-evidence-review.schema.json",
+    "qualified_anchor_schema": "../schemas/qualified-anchor.schema.json",
+    "qualified_anchor_builder": "../scripts/build_qualified_anchor.py",
+    "opportunity_schema": "../schemas/opportunity-candidates.schema.json",
+    "opportunity_handoff_schema": "../schemas/opportunity-handoff.schema.json",
+    "opportunity_handoff_builder": "../scripts/build_opportunity_handoff.py",
+    "preferred_provider_contract": "lingxing-aba-adapter.json",
+    "seed_fixture": "../fixtures/aba-anchor-seeds.json"
+  }
+}

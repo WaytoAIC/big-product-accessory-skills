@@ -1,0 +1,104 @@
+{
+  "contract_version": "1.0.0",
+  "artifact_type": "AnchorIdentityResolution",
+  "resolution_id": "resolve-example-model-us",
+  "candidate_batch": {
+    "artifact_path": "anchor-candidates.json",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "batch_id": "aba-anchor-review-2026-W31-us"
+  },
+  "candidate_id": "anchor-example-model",
+  "run_id": "RUN-ABA-US-2026-W31-001",
+  "marketplace": "US",
+  "as_of": "2026-08-02",
+  "status": "CONFIRMED",
+  "resolved_anchor": {
+    "name": "Example Brand Model",
+    "brand": "Example Brand",
+    "series": "Example Series",
+    "model": "Example Model",
+    "platform": null,
+    "identity_level": "MODEL",
+    "compatibility_scope": [
+      "Example Model / generation 1 / US"
+    ],
+    "aliases": [
+      "Example Model"
+    ],
+    "entity_type": "example",
+    "resolution_status": "RESOLVED",
+    "resolution_basis": "OFFICIAL_MODEL_TREE",
+    "market_type": "AMAZON_NATIVE",
+    "model_tree": {
+      "tree_version": "1.0.0",
+      "root_node_ids": [
+        "example-series"
+      ],
+      "nodes": [
+        {
+          "node_id": "example-series",
+          "parent_node_id": null,
+          "node_type": "SERIES",
+          "canonical_name": "Example Series",
+          "aliases": [],
+          "attributes": [],
+          "compatibility_status": "BOUNDARY_ONLY",
+          "evidence_refs": [
+            "EV-OFFICIAL-MODEL-TREE"
+          ]
+        },
+        {
+          "node_id": "example-model-generation-1-us",
+          "parent_node_id": "example-series",
+          "node_type": "MODEL",
+          "canonical_name": "Example Model generation 1 US",
+          "aliases": [],
+          "attributes": [
+            {
+              "name": "generation",
+              "value": "1",
+              "evidence_refs": [
+                "EV-OFFICIAL-MODEL-TREE"
+              ]
+            },
+            {
+              "name": "region",
+              "value": "US",
+              "evidence_refs": [
+                "EV-OFFICIAL-MODEL-TREE"
+              ]
+            }
+          ],
+          "compatibility_status": "IN_SCOPE",
+          "evidence_refs": [
+            "EV-OFFICIAL-MODEL-TREE"
+          ]
+        }
+      ],
+      "compatibility_dimensions": [
+        "MODEL",
+        "GENERATION",
+        "REGION"
+      ],
+      "resolution_notes": [
+        "Replace with the current official model tree and exact compatibility boundary."
+      ]
+    },
+    "selected_model_node_ids": [
+      "example-model-generation-1-us"
+    ]
+  },
+  "resolved_boundary_fields": [
+    "generation",
+    "region"
+  ],
+  "resolution_evidence_refs": [
+    "EV-OFFICIAL-MODEL-TREE"
+  ],
+  "proposal_corrections": [],
+  "resolved_by": "human-reviewer",
+  "resolved_at": "2026-08-03T09:15:00+08:00",
+  "notes": [
+    "Only verified official specifications may clear compatibility gaps."
+  ]
+}

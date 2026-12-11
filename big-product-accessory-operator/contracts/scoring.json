@@ -1,0 +1,547 @@
+{
+  "contract_version": "3.0.0",
+  "score_semantics": {
+    "formula": "sum(value / 4 * weight) / covered_weight * 100",
+    "coverage_formula": "covered_weight / total_weight * 100",
+    "missing_value": null,
+    "missing_is_zero": false,
+    "round_digits": 2,
+    "rating_min_evidence_level": {
+      "0": "DIMENSION_MIN",
+      "1": "DIMENSION_MIN",
+      "2": "DIMENSION_MIN",
+      "3": "DIMENSION_MIN",
+      "4": "E3"
+    },
+    "e3_composite_requirement": {
+      "minimum_records": 2,
+      "minimum_each_level": "E2",
+      "distinct_by": "independence_key",
+      "same_claim_by": "claim_id",
+      "exclude_conflict_statuses": ["UNRESOLVED"]
+    },
+    "atomic_claim_field": "claim_id",
+    "same_card_evidence_reuse_allowed": false,
+    "cross_card_evidence_reuse_policy": "ALLOWED_WITH_WARNING",
+    "prohibited_evidence_content": {
+      "action": "REJECT_INPUT",
+      "scan_scope": "ALL_STRING_FIELDS",
+      "normalization": ["NFKC", "CASEFOLD"],
+      "signatures": [
+        {
+          "id": "illustrative-weight-split-35-25-25-15",
+          "pattern": "35\\s*%?\\s*[/,]\\s*25\\s*%?\\s*[/,]\\s*25\\s*%?\\s*[/,]\\s*15\\s*%?"
+        },
+        {
+          "id": "illustrative-accessory-potential-index",
+          "pattern": "配件\\s*潜力\\s*指数"
+        },
+        {
+          "id": "unlocated-niq-2025",
+          "pattern": "\\bniq\\s*2025\\b"
+        },
+        {
+          "id": "illustrative-future-trend-percentage",
+          "pattern": "(?:未来\\s*趋势[^\\n]{0,80}?(?:[+-]?\\d+(?:\\.\\d+)?\\s*%|百分比)|future[\\s_-]*trend[\\s_-]*percentages?)"
+        },
+        {
+          "id": "illustrative-future-trend-array-ai",
+          "pattern": "\\[?\\s*30\\s*,\\s*50\\s*,\\s*75\\s*,\\s*90\\s*\\]?"
+        },
+        {
+          "id": "illustrative-future-trend-array-sustainability",
+          "pattern": "\\[?\\s*40\\s*,\\s*60\\s*,\\s*80\\s*,\\s*95\\s*\\]?"
+        },
+        {
+          "id": "illustrative-future-trend-array-personalization",
+          "pattern": "\\[?\\s*20\\s*,\\s*45\\s*,\\s*70\\s*,\\s*85\\s*\\]?"
+        }
+      ]
+    },
+    "observation_stage_policy": {
+      "observation_field": "observation_id",
+      "stage_field": "stage_allocation",
+      "market_evidence_field": "market_evidence_eligible",
+      "aba_origin_system": "amazon_brand_analytics_search_terms",
+      "non_scoreable_origin_systems": [
+        "historical_method_html",
+        "seed_reference_fixture"
+      ],
+      "allowed_by_card": {
+        "anchor": ["ANCHOR_ONLY"],
+        "ecosystem": ["ECOSYSTEM_ONLY"],
+        "sku": ["NOT_APPLICABLE"]
+      },
+      "never_score": ["DISCOVERY_ONLY"]
+    }
+  },
+  "scale": {
+    "min": 0,
+    "max": 4,
+    "anchors": {
+      "0": "明确不成立，或反向证据足以否定该维度",
+      "1": "信号弱且不稳定，仅有单点或低质量证据",
+      "2": "部分成立，但仍有重要缺口或相互矛盾的证据",
+      "3": "较强成立，有直接证据支持且关键边界可解释",
+      "4": "强成立，多源证据一致且已经运营或执行层验证"
+    }
+  },
+  "evidence_levels": {
+    "E0": {
+      "rank": 0,
+      "label": "无证据",
+      "definition": "只有想法或未归档的印象"
+    },
+    "E1": {
+      "rank": 1,
+      "label": "方向信号",
+      "definition": "单一弱信号，不足以计入正式覆盖"
+    },
+    "E2": {
+      "rank": 2,
+      "label": "直接证据",
+      "definition": "可定位、可复核的市场、搜索、VOC 或商品证据"
+    },
+    "E3": {
+      "rank": 3,
+      "label": "交叉验证",
+      "definition": "两个或以上独立来源相互支持"
+    },
+    "E4": {
+      "rank": 4,
+      "label": "执行验证",
+      "definition": "打样、适配、真实报价/成本或合规审查等一手验证"
+    }
+  },
+  "evidence_types": [
+    "official_spec",
+    "amazon_demand",
+    "installed_base",
+    "voc",
+    "trend",
+    "traffic",
+    "supply",
+    "prototype",
+    "compatibility",
+    "unit_economics",
+    "risk",
+    "pilot_result",
+    "other"
+  ],
+  "claim_type_policies": {
+    "FACT": {
+      "max_effective_level": "E4"
+    },
+    "INFERENCE": {
+      "max_effective_level": "E1"
+    },
+    "HYPOTHESIS": {
+      "max_effective_level": "E0"
+    }
+  },
+  "evidence_type_policies": {
+    "official_spec": {
+      "max_age_days": 400,
+      "freshness_date_field": "verified_at",
+      "current_spec_required": true,
+      "e4_required_fields": ["method", "spec_or_batch_id"],
+      "e4_any_of_fields": [],
+      "max_effective_level": "E2"
+    },
+    "amazon_demand": {
+      "max_age_days": 30,
+      "current_spec_required": false,
+      "e4_required_fields": ["method", "time_window_end"],
+      "e4_any_of_fields": [],
+      "max_effective_level": "E2"
+    },
+    "installed_base": {
+      "max_age_days": 400,
+      "current_spec_required": false,
+      "e4_required_fields": ["method", "time_window_end"],
+      "e4_any_of_fields": [],
+      "max_effective_level": "E2"
+    },
+    "voc": {
+      "max_age_days": 180,
+      "current_spec_required": false,
+      "e4_required_fields": ["method", "time_window_end"],
+      "e4_any_of_fields": [],
+      "max_effective_level": "E2"
+    },
+    "trend": {
+      "max_age_days": 180,
+      "current_spec_required": false,
+      "e4_required_fields": ["method", "time_window_end"],
+      "e4_any_of_fields": [],
+      "max_effective_level": "E2"
+    },
+    "traffic": {
+      "max_age_days": 30,
+      "current_spec_required": false,
+      "e4_required_fields": ["method", "time_window_end"],
+      "e4_any_of_fields": [],
+      "max_effective_level": "E2"
+    },
+    "supply": {
+      "max_age_days": 90,
+      "current_spec_required": true,
+      "e4_required_fields": ["method", "test_or_quote_id", "spec_or_batch_id"],
+      "e4_any_of_fields": []
+    },
+    "prototype": {
+      "max_age_days": 180,
+      "current_spec_required": true,
+      "e4_required_fields": ["method", "test_or_quote_id", "spec_or_batch_id"],
+      "e4_any_of_fields": []
+    },
+    "compatibility": {
+      "max_age_days": 180,
+      "current_spec_required": true,
+      "e4_required_fields": ["method", "test_or_quote_id", "spec_or_batch_id"],
+      "e4_any_of_fields": []
+    },
+    "unit_economics": {
+      "max_age_days": 30,
+      "current_spec_required": true,
+      "e4_required_fields": ["method", "test_or_quote_id", "spec_or_batch_id"],
+      "e4_any_of_fields": []
+    },
+    "risk": {
+      "max_age_days": 90,
+      "current_spec_required": true,
+      "e4_required_fields": ["method", "test_or_quote_id", "spec_or_batch_id"],
+      "e4_any_of_fields": []
+    },
+    "pilot_result": {
+      "max_age_days": 90,
+      "current_spec_required": true,
+      "e4_required_fields": ["method", "test_or_quote_id", "spec_or_batch_id"],
+      "e4_any_of_fields": []
+    },
+    "other": {
+      "max_age_days": 365,
+      "current_spec_required": false,
+      "e4_required_fields": ["method"],
+      "e4_any_of_fields": [],
+      "max_effective_level": "E1"
+    }
+  },
+  "cards": {
+    "anchor": {
+      "label": "大单品锚定卡",
+      "total_weight": 100,
+      "required_dimensions": [
+        "identity",
+        "demand",
+        "lifecycle",
+        "accessory_propensity"
+      ],
+      "market_gate": {
+        "advance_at": 75,
+        "min_coverage": 80,
+        "no_go_below": 60
+      },
+      "dimensions": {
+        "identity": {
+          "weight": 20,
+          "min_evidence_level": "E2",
+          "allowed_evidence_types": ["official_spec", "amazon_demand"],
+          "description": "品牌、型号、系列或平台边界清晰"
+        },
+        "demand": {
+          "weight": 25,
+          "min_evidence_level": "E2",
+          "allowed_evidence_types": ["amazon_demand", "installed_base"],
+          "description": "用户基数和可验证需求足以支持配件生态"
+        },
+        "model_search": {
+          "weight": 20,
+          "min_evidence_level": "E2",
+          "allowed_evidence_types": ["amazon_demand", "trend"],
+          "description": "用户会直接搜索主商品品牌型号或系列；兼容、替换和配件词只进入配件生态"
+        },
+        "lifecycle": {
+          "weight": 15,
+          "min_evidence_level": "E2",
+          "allowed_evidence_types": [
+            "trend",
+            "amazon_demand",
+            "installed_base",
+            "official_spec"
+          ],
+          "description": "存在可预期的稳定需求窗口，而非短期脉冲"
+        },
+        "usage_community": {
+          "weight": 10,
+          "min_evidence_level": "E2",
+          "allowed_evidence_types": ["voc", "amazon_demand"],
+          "description": "有明确使用场景、用户讨论或社群心智"
+        },
+        "accessory_propensity": {
+          "weight": 10,
+          "min_evidence_level": "E2",
+          "allowed_evidence_types": ["voc"],
+          "description": "用户具备保护、替换、维修、收纳或增强体验动机；不得由售价或品牌知名度推断"
+        }
+      }
+    },
+    "ecosystem": {
+      "label": "配件生态卡",
+      "total_weight": 100,
+      "market_gate": {
+        "advance_at": 70,
+        "min_coverage": 80,
+        "no_go_below": 55
+      },
+      "dimensions": {
+        "accessory_search": {
+          "weight": 20,
+          "min_evidence_level": "E2",
+          "allowed_evidence_types": ["amazon_demand", "trend"],
+          "description": "型号加配件或具体配件词存在搜索意图"
+        },
+        "commercial_proof": {
+          "weight": 20,
+          "min_evidence_level": "E2",
+          "allowed_evidence_types": ["amazon_demand", "traffic"],
+          "description": "已有商品、销量、价格或转化代理指标证明商业需求"
+        },
+        "repeated_unmet_need": {
+          "weight": 20,
+          "min_evidence_level": "E2",
+          "allowed_evidence_types": ["voc"],
+          "description": "未满足痛点在评论、Q&A、社群或客服中重复出现"
+        },
+        "third_party_openness": {
+          "weight": 15,
+          "min_evidence_level": "E2",
+          "allowed_evidence_types": ["risk", "amazon_demand", "official_spec"],
+          "description": "第三方不被官方授权、专利、认证或封闭协议完全锁死"
+        },
+        "contestability": {
+          "weight": 15,
+          "min_evidence_level": "E2",
+          "allowed_evidence_types": ["amazon_demand", "voc", "traffic"],
+          "description": "存在结构、组合、说明、内容或服务差异化空间"
+        },
+        "timing": {
+          "weight": 10,
+          "min_evidence_level": "E2",
+          "allowed_evidence_types": ["trend", "amazon_demand"],
+          "description": "当前市场时机支持进入，且不仅是过热尾声"
+        }
+      }
+    },
+    "sku": {
+      "label": "SKU 执行卡",
+      "total_weight": 100,
+      "market_gate": {
+        "advance_at": 65,
+        "min_coverage": 80,
+        "no_go_below": 50,
+        "pilot_at": 80,
+        "pilot_min_coverage": 90
+      },
+      "dimensions": {
+        "pain_purchase_intent": {
+          "weight": 20,
+          "min_evidence_level": "E2",
+          "allowed_evidence_types": ["voc", "amazon_demand"],
+          "description": "痛点强且存在明确购买意图"
+        },
+        "solution_value": {
+          "weight": 15,
+          "min_evidence_level": "E2",
+          "allowed_evidence_types": ["prototype", "voc"],
+          "description": "方案能显著解决问题，而不是微弱装饰改变"
+        },
+        "compatibility_control": {
+          "weight": 15,
+          "min_evidence_level": "E2",
+          "allowed_evidence_types": ["compatibility", "official_spec", "prototype"],
+          "description": "型号、尺寸、公差和适配边界可控"
+        },
+        "prototype_ux": {
+          "weight": 10,
+          "min_evidence_level": "E2",
+          "allowed_evidence_types": ["prototype"],
+          "description": "打样已验证安装、使用、耐久和关键用户体验"
+        },
+        "supply_quality": {
+          "weight": 10,
+          "min_evidence_level": "E2",
+          "allowed_evidence_types": ["supply"],
+          "description": "供应商、材质、质量、MOQ 和交期可控"
+        },
+        "unit_economics": {
+          "weight": 15,
+          "min_evidence_level": "E2",
+          "allowed_evidence_types": ["unit_economics", "supply"],
+          "description": "基于真实报价、平台费用、履约和投放假设的单位经济成立"
+        },
+        "risk_readiness": {
+          "weight": 10,
+          "min_evidence_level": "E2",
+          "allowed_evidence_types": ["risk"],
+          "description": "IP、合规、安全、责任和售后方案已审查"
+        },
+        "listing_clarity": {
+          "weight": 5,
+          "min_evidence_level": "E2",
+          "allowed_evidence_types": ["voc", "amazon_demand", "compatibility"],
+          "description": "适配、卖点、参数、限制和 FAQ 能清晰表达"
+        }
+      }
+    }
+  },
+  "decision_policy": {
+    "scope_cards": {
+      "anchor": [
+        "anchor"
+      ],
+      "ecosystem": [
+        "anchor",
+        "ecosystem"
+      ],
+      "sku": [
+        "anchor",
+        "ecosystem",
+        "sku"
+      ]
+    },
+    "precedence": [
+      "hard_veto",
+      "conditional_hold",
+      "market_gate",
+      "execution_gate"
+    ],
+    "automatic_statuses": [
+      "NO_GO",
+      "HOLD",
+      "ADVANCE",
+      "PILOT"
+    ],
+    "never_auto": "SCALE",
+    "hard_veto_status": "NO_GO",
+    "conditional_hold_status": "HOLD",
+    "market_gate_policy": {
+      "coverage_below_min": "HOLD",
+      "score_below_no_go": "NO_GO",
+      "score_between_no_go_and_advance": "HOLD"
+    },
+    "market_pass_execution_incomplete_status": "ADVANCE",
+    "all_execution_gates_pass_status": "PILOT",
+    "execution_gates": {
+      "prototype_ux": {
+        "min_evidence_level": "E4",
+        "allowed_evidence_types": ["prototype"]
+      },
+      "compatibility_control": {
+        "min_evidence_level": "E4",
+        "allowed_evidence_types": ["compatibility"]
+      },
+      "unit_economics": {
+        "min_evidence_level": "E4",
+        "allowed_evidence_types": ["unit_economics"]
+      },
+      "risk_readiness": {
+        "min_evidence_level": "E4",
+        "allowed_evidence_types": ["risk"]
+      }
+    },
+    "gate_definitions": {
+      "IP_AUTHORIZATION_BLOCK": {
+        "gate_class": "HARD_VETO",
+        "description": "品牌、专利、授权或封闭协议使第三方配件无法合法销售",
+        "applicable_scopes": ["ecosystem", "sku"],
+        "allowed_evidence_types": ["risk"],
+        "min_evidence_level": "E2",
+        "allow_not_applicable": false,
+        "criteria": {
+          "PASS": "未发现阻断性授权或知识产权障碍",
+          "FAIL": "发现无法合理化解或获得授权的阻断性障碍",
+          "UNKNOWN": "授权或知识产权调查尚未形成可复核结论"
+        }
+      },
+      "COMPLIANCE_SAFETY_BLOCK": {
+        "gate_class": "HARD_VETO",
+        "description": "合规或安全要求存在不可控的上市障碍",
+        "applicable_scopes": ["sku"],
+        "allowed_evidence_types": ["risk"],
+        "min_evidence_level": "E2",
+        "allow_not_applicable": false,
+        "criteria": {
+          "PASS": "适用的合规与安全要求已识别且存在可行路径",
+          "FAIL": "存在无法满足或无法控制的合规或安全障碍",
+          "UNKNOWN": "合规与安全评估尚未形成可复核结论"
+        }
+      },
+      "COMPATIBILITY_UNBOUNDED": {
+        "gate_class": "HARD_VETO",
+        "description": "型号、版本、区域或公差边界无法收敛",
+        "applicable_scopes": ["sku"],
+        "allowed_evidence_types": ["compatibility"],
+        "min_evidence_level": "E2",
+        "allow_not_applicable": false,
+        "criteria": {
+          "PASS": "兼容边界已定义且可通过规格或测试复核",
+          "FAIL": "兼容范围无法收敛到可生产、可表达和可售后的边界",
+          "UNKNOWN": "兼容矩阵或实物验证尚不足以判定"
+        }
+      },
+      "LIABILITY_UNCONTROLLED": {
+        "gate_class": "HARD_VETO",
+        "description": "产品责任、误用或售后暴露无法通过设计和流程控制",
+        "applicable_scopes": ["sku"],
+        "allowed_evidence_types": ["risk"],
+        "min_evidence_level": "E2",
+        "allow_not_applicable": false,
+        "criteria": {
+          "PASS": "主要责任与误用风险已识别且存在可执行控制措施",
+          "FAIL": "存在无法降低到可接受水平的责任或售后风险",
+          "UNKNOWN": "责任、误用或售后风险尚未完成评估"
+        }
+      },
+      "ECONOMICS_IMPOSSIBLE": {
+        "gate_class": "HARD_VETO",
+        "description": "在可信成本和收入边界下单位经济无法成立",
+        "applicable_scopes": ["sku"],
+        "allowed_evidence_types": ["unit_economics"],
+        "min_evidence_level": "E2",
+        "allow_not_applicable": false,
+        "criteria": {
+          "PASS": "在保守场景下单位经济仍存在可执行空间",
+          "FAIL": "核心成本和收入约束使单位经济结构性不成立",
+          "UNKNOWN": "报价、平台费用、履约或投放关键变量尚未复核"
+        }
+      },
+      "SUPPLY_UNVERIFIED": {
+        "gate_class": "CONDITIONAL_HOLD",
+        "description": "供应商、材质、质量、MOQ 或交期尚未核实",
+        "applicable_scopes": ["sku"],
+        "allowed_evidence_types": ["supply"],
+        "min_evidence_level": "E2",
+        "allow_not_applicable": false,
+        "criteria": {
+          "PASS": "核心供应参数已由可定位报价或样品记录验证",
+          "FAIL": "已验证的供应条件无法满足当前方案",
+          "UNKNOWN": "供应关键参数缺失或尚未复核"
+        }
+      },
+      "TIMING_UNCERTAIN": {
+        "gate_class": "CONDITIONAL_HOLD",
+        "description": "趋势窗口或市场时机无法可信判定",
+        "applicable_scopes": ["ecosystem", "sku"],
+        "allowed_evidence_types": ["trend", "amazon_demand"],
+        "min_evidence_level": "E2",
+        "allow_not_applicable": false,
+        "criteria": {
+          "PASS": "可复核趋势或需求证据支持当前进入窗口",
+          "FAIL": "证据显示窗口已过、需求为短期脉冲或时机明显不成立",
+          "UNKNOWN": "趋势或需求时序证据不足以判定时机"
+        }
+      }
+    }
+  }
+}

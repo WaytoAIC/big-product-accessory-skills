@@ -1,0 +1,31 @@
+# Git 协作规范 v1.1：保留安全段，按本项目微调
+
+# 密钥与凭证：永不入库
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials.json
+
+# 依赖与缓存
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 运行产出与快照
+runs/
+
+# 浏览器/自动化残留
+.playwright-cli/
+.playwright-mcp/
+chrome-profile/
+
+# 系统与临时
+.DS_Store
+~$*
+*.tmp
+

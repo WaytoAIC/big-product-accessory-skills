@@ -1,0 +1,161 @@
+{
+  "contract_version": "2.0.0",
+  "adapter_id": "lingxing-erp-aba-weekly-v1",
+  "origin_system": "amazon_brand_analytics_search_terms",
+  "provider_adapter": "lingxing_erp_openapi",
+  "marketplace_default": "US",
+  "report_grain": "WEEK",
+  "api": {
+    "host": "https://openapi.lingxing.com",
+    "access_token": {
+      "method": "POST",
+      "path": "/api/auth-server/oauth/access-token",
+      "content_type": "multipart/form-data",
+      "fields": [
+        "appId",
+        "appSecret"
+      ],
+      "success_code_variants": [
+        {
+          "json_type": "integer",
+          "literal": 200
+        },
+        {
+          "json_type": "string",
+          "literal": "200"
+        }
+      ]
+    },
+    "aba_report": {
+      "method": "POST",
+      "path": "/pb/openapi/newad/abaReport",
+      "header": {
+        "X-API-VERSION": "2"
+      },
+      "body_fields": [
+        "country",
+        "data_start_time"
+      ],
+      "request_date_semantics": "AMAZON_WEEK_SUNDAY_START_WITHIN_LAST_45_DAYS",
+      "response_fields": [
+        "data.url",
+        "data.data_start_time",
+        "data.report_period",
+        "data.country"
+      ],
+      "response_validation": {
+        "report_period": "EXACT_WEEK",
+        "country": "EXACT_REQUEST_VALUE",
+        "data_start_time": "EXACT_REQUEST_VALUE"
+      },
+      "success_code_variants": [
+        {
+          "json_type": "integer",
+          "literal": 0
+        }
+      ]
+    }
+  },
+  "authentication": {
+    "credential_source": "environment_only",
+    "environment_variables": [
+      "LINGXING_APP_ID",
+      "LINGXING_APP_SECRET"
+    ],
+    "persist_credentials": false,
+    "persist_access_token": false,
+    "public_query_parameters": [
+      "access_token",
+      "app_key",
+      "timestamp",
+      "sign"
+    ],
+    "application_error_policy": "FAIL_CLOSED_WITHOUT_REMOTE_MESSAGE_OR_BODY"
+  },
+  "signature": {
+    "input": "all_business_parameters_plus_access_token_app_key_timestamp",
+    "key_order": "ASCII_ASCENDING",
+    "pair_format": "key=value",
+    "pair_separator": "&",
+    "empty_string_policy": "OMIT",
+    "null_policy": "INCLUDE_AS_JSON_NULL",
+    "collection_serialization": "COMPACT_SORTED_KEY_JSON",
+    "digest": "MD5_UPPERCASE_HEX",
+    "encryption": "AES_ECB_PKCS7",
+    "encryption_key": "UTF8_APP_ID",
+    "encoding": "BASE64"
+  },
+  "download_safety": {
+    "https_only": true,
+    "allowed_ports": [
+      443
+    ],
+    "redirects": "REJECT",
+    "public_network_targets_only": true,
+    "dns_resolution_binding": "PIN_VALIDATED_IP_TO_TLS_CONNECTION",
+    "non_global_system_resolution_fallback": "TRUSTED_DOH_THEN_REVALIDATE",
+    "tls_server_identity": "ORIGINAL_HOSTNAME",
+    "maximum_download_bytes": 1073741824,
+    "maximum_extracted_bytes": 8589934592,
+    "maximum_legacy_in_memory_bytes": 134217728,
+    "provider_native_streaming_required": true,
+    "size_limits_are_hard_caps": true,
+    "maximum_zip_entries": 100,
+    "maximum_compression_ratio": 200,
+    "compression_ratio_enforced_during_stream": true,
+    "provider_native_container": "GZIP_JSON",
+    "provider_native_extension": ".json.gz",
+    "provider_native_media_type": "application/gzip",
+    "logical_payload_media_type": "application/json",
+    "allowed_legacy_report_extensions": [
+      ".csv",
+      ".xlsx"
+    ],
+    "required_legacy_report_file_count": 1,
+    "validate_report_container_structure": true,
+    "validate_gzip_crc_to_eof": true,
+    "persist_logical_json": false,
+    "reject_zip_slip": true,
+    "reject_symlinks": true,
+    "immutable_publication": "ATOMIC_NO_CLOBBER",
+    "archive_directory_mode": "0700",
+    "archive_file_mode": "0600"
+  },
+  "provider_payload": {
+    "report_type": "GET_BRAND_ANALYTICS_SEARCH_TERMS_REPORT",
+    "data_array": "dataByDepartmentAndSearchTerm",
+    "report_period": "WEEK",
+    "period_calendar": "AMAZON_SUNDAY_SATURDAY",
+    "iso_week_key_basis": "PERIOD_END",
+    "marketplace_ids": {
+      "US": "ATVPDKIKX0DER"
+    }
+  },
+  "provenance": {
+    "archive_provider_delivery": true,
+    "archive_provider_gzip": true,
+    "persist_logical_json": false,
+    "archive_metadata_sidecar": true,
+    "hash_algorithm": "SHA-256",
+    "period_binding": "REQUEST_PROVIDER_AND_PAYLOAD_SUNDAY_SATURDAY_PERIOD_PLUS_SIDECAR_SHA256",
+    "radar_input_binding": "METADATA_SHA256_MUST_MATCH_PROVIDER_NATIVE_GZIP_BYTES",
+    "redact_download_path": true,
+    "redact_download_query": true,
+    "canonical_observation_id": "amazon_aba:{marketplace}:{period_end}:{normalized_keyword}",
+    "independence_rule": "A manual export and a LingXing delivery of the same Amazon ABA record share one observation and one independence key."
+  },
+  "route_boundary": {
+    "output": "immutable ABA snapshot input",
+    "may_form_anchor_candidates": true,
+    "may_form_accessory_opportunities": true,
+    "may_write_downstream_product_row": false,
+    "may_trigger_procurement_sampling_listing_ads_or_scale": false
+  },
+  "official_references": [
+    "https://apidoc.lingxing.com/",
+    "https://apidoc.lingxing.com/#/docs/newAd/reportDownload/abaReport",
+    "https://apidoc.lingxing.com/#/docs/Guidance/newInstructions",
+    "https://apidoc.lingxing.com/#/docs/Guidance/AppID",
+    "https://apidoc.lingxing.com/#/docs/Authorization/GetToken"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "contract_version": "1.0.0",
+  "artifact_type": "HumanAnchorEvidenceReview",
+  "review_id": "review-example-anchor-evidence",
+  "anchor_candidate_id": "anchor-example-model-us-generation-1",
+  "run_id": "RUN-REPLACE-WITH-UNIQUE-ID",
+  "marketplace": "US",
+  "as_of": "2026-01-03",
+  "score_input": {
+    "artifact_path": "anchor-score-input.json",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "review_scope": "SOURCE_LOCATOR_OBJECT_MARKET_TIME_WINDOW",
+  "evidence_reviews": [
+    {
+      "evidence_id": "EV-IDENTITY-OFFICIAL",
+      "source_verified": true,
+      "locator_verified": true,
+      "object_market_time_verified": true,
+      "review_notes": "Verified the source identity, exact record locator, product boundary, marketplace, and evidence window."
+    }
+  ],
+  "status": "CONFIRMED",
+  "reviewed_by": "replace-with-human-reviewer",
+  "reviewed_at": "2026-01-04T10:00:00+08:00",
+  "notes": [
+    "This review confirms evidence traceability only; it does not approve procurement or launch."
+  ]
+}

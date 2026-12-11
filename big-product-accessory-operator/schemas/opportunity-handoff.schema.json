@@ -1,0 +1,348 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://waytoaic.com/schemas/opportunity-handoff-v1.json",
+  "title": "downstream Opportunity-only Handoff",
+  "description": "Local dry-run handoff manifest. It never authorizes a pool or product-row write.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "handoff_contract_version",
+    "handoff_type",
+    "run_id",
+    "route",
+    "source",
+    "marketplace",
+    "as_of",
+    "consumer_contract",
+    "consumer_registration_status",
+    "source_artifacts",
+    "candidate_artifact",
+    "provenance",
+    "boundary"
+  ],
+  "properties": {
+    "handoff_contract_version": {
+      "const": "1.0.0"
+    },
+    "handoff_type": {
+      "const": "OPPORTUNITY_ONLY"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "route": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 64,
+      "pattern": "^[^,，\\r\\n\\u0000-\\u001f]+$"
+    },
+    "source": {
+      "const": "Amazon ABA"
+    },
+    "marketplace": {
+      "const": "US"
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date"
+    },
+    "consumer_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "owner",
+        "reference",
+        "validation_status"
+      ],
+      "properties": {
+        "owner": {
+          "const": "downstream-consumer"
+        },
+        "reference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "validation_status": {
+          "const": "LOCAL_PROJECTION_ONLY"
+        }
+      }
+    },
+    "consumer_registration_status": {
+      "const": "NOT_REGISTERED"
+    },
+    "source_artifacts": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/artifact"
+      },
+      "required": [
+        "opportunity_candidates",
+        "qualified_anchor"
+      ]
+    },
+    "candidate_artifact": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/artifact"
+        },
+        {
+          "type": "object",
+          "required": [
+            "candidate_count"
+          ],
+          "properties": {
+            "candidate_count": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          }
+        }
+      ]
+    },
+    "provenance": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "candidate_key",
+      "opportunity_id",
+      "snapshot_path",
+      "qualified_anchor_ref",
+      "model_node_ids",
+        "scoring_provenance",
+        "compatibility_scope",
+          "anchor_asin_status",
+          "evidence_ids",
+          "competitor_role_evidence_ids",
+          "research_decision",
+          "human_confirmation_status",
+          "limitations"
+        ],
+        "properties": {
+          "candidate_key": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "opportunity_id": {
+            "type": "string",
+            "minLength": 1
+          },
+      "snapshot_path": {
+        "type": "string",
+        "minLength": 1
+      },
+      "qualified_anchor_ref": {
+        "$ref": "#/$defs/qualifiedAnchorRef"
+      },
+          "model_node_ids": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            }
+          },
+          "scoring_provenance": {
+            "$ref": "#/$defs/scoringProvenance"
+          },
+        "compatibility_scope": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+          }
+        },
+        "anchor_asin_status": {
+          "enum": [
+            "KNOWN",
+            "UNKNOWN",
+            "NOT_APPLICABLE"
+          ]
+        },
+          "evidence_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "competitor_role_evidence_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "research_decision": {
+            "const": "ADVANCE"
+          },
+          "human_confirmation_status": {
+            "const": "CONFIRMED"
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "external_action_status",
+        "submission_mode",
+        "external_write_performed",
+        "prohibited_actions"
+      ],
+      "properties": {
+        "external_action_status": {
+          "const": "NOT_AUTHORIZED"
+        },
+        "submission_mode": {
+          "const": "DRY_RUN_ONLY"
+        },
+        "external_write_performed": {
+          "const": false
+        },
+        "prohibited_actions": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "allOf": [
+            {
+              "contains": {
+                "const": "PURCHASE_SAMPLE_LIST_LAUNCH_SCALE"
+              }
+            },
+            {
+              "contains": {
+                "const": "DOWNSTREAM_POOL_WRITE"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "$defs": {
+    "qualifiedAnchorRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "qualified_anchor_id",
+        "artifact_path",
+        "sha256",
+        "qualified_decision",
+        "score",
+        "coverage"
+      ],
+      "properties": {
+        "qualified_anchor_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "artifact_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "qualified_decision": {
+          "const": "ADVANCE"
+        },
+        "score": {
+          "type": "number",
+          "minimum": 75,
+          "maximum": 100
+        },
+        "coverage": {
+          "type": "number",
+          "minimum": 80,
+          "maximum": 100
+        }
+      }
+    },
+    "scoringProvenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "input_path",
+        "input_sha256",
+        "result_path",
+        "result_sha256",
+        "run_id",
+        "opportunity_id",
+        "decision_scope",
+        "decision"
+      ],
+      "properties": {
+        "input_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "input_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "result_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "result_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "opportunity_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "decision_scope": {
+          "const": "ecosystem"
+        },
+        "decision": {
+          "const": "ADVANCE"
+        }
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "candidate_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,747 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://waytoaic.com/schemas/aba-us-weekly-snapshot-v1.json",
+  "title": "ABA US Weekly Search Terms Snapshot",
+  "description": "Normalized snapshot of one Amazon Brand Analytics US weekly Search Terms report. Raw-file identity, five-state ingestion, missing values, conflicts, isolation, and stage allocation are explicit.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "snapshot_id",
+    "origin_system",
+    "provider_adapter",
+    "report_name",
+    "marketplace",
+    "cadence",
+    "report_period",
+    "ingestion_state",
+    "market_evidence_eligible",
+    "raw_file",
+    "quality",
+    "missing_reason",
+    "quarantine_reason",
+    "conflict",
+    "replay_of_snapshot_id",
+    "observations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "snapshot_id": {
+      "type": "string",
+      "pattern": "^aba-us-weekly-[0-9]{4}-W(?:0[1-9]|[1-4][0-9]|5[0-3])-[a-f0-9]{12}$"
+    },
+    "origin_system": {
+      "const": "amazon_brand_analytics_search_terms"
+    },
+    "provider_adapter": {
+      "enum": [
+        "manual_official_export",
+        "lingxing_erp_openapi"
+      ]
+    },
+    "report_name": {
+      "const": "Search Terms"
+    },
+    "marketplace": {
+      "const": "US"
+    },
+    "cadence": {
+      "const": "WEEKLY"
+    },
+    "report_period": {
+      "$ref": "#/$defs/reportPeriod"
+    },
+    "ingestion_state": {
+      "enum": [
+        "MISSING_SNAPSHOT",
+        "ACCEPTED",
+        "IDEMPOTENT_REPLAY",
+        "CONFLICT",
+        "QUARANTINED"
+      ]
+    },
+    "market_evidence_eligible": {
+      "type": "boolean"
+    },
+    "raw_file": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/rawFile"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "quality": {
+      "$ref": "#/$defs/quality"
+    },
+    "missing_reason": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "quarantine_reason": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "conflict": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/conflict"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "replay_of_snapshot_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/observation"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "ingestion_state": {
+            "const": "MISSING_SNAPSHOT"
+          }
+        },
+        "required": [
+          "ingestion_state"
+        ]
+      },
+      "then": {
+        "properties": {
+          "market_evidence_eligible": {
+            "const": false
+          },
+          "raw_file": {
+            "type": "null"
+          },
+          "missing_reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "quarantine_reason": {
+            "type": "null"
+          },
+          "conflict": {
+            "type": "null"
+          },
+          "replay_of_snapshot_id": {
+            "type": "null"
+          },
+          "observations": {
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "ingestion_state": {
+            "const": "ACCEPTED"
+          }
+        },
+        "required": [
+          "ingestion_state"
+        ]
+      },
+      "then": {
+        "properties": {
+          "market_evidence_eligible": {
+            "const": true
+          },
+          "raw_file": {
+            "$ref": "#/$defs/rawFile"
+          },
+          "quality": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/quality"
+              },
+              {
+                "properties": {
+                  "completeness_ratio_to_previous_four_median": {
+                    "anyOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "type": "number",
+                        "minimum": 0.7
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "missing_reason": {
+            "type": "null"
+          },
+          "quarantine_reason": {
+            "type": "null"
+          },
+          "conflict": {
+            "type": "null"
+          },
+          "replay_of_snapshot_id": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "ingestion_state": {
+            "const": "IDEMPOTENT_REPLAY"
+          }
+        },
+        "required": [
+          "ingestion_state"
+        ]
+      },
+      "then": {
+        "properties": {
+          "market_evidence_eligible": {
+            "const": false
+          },
+          "raw_file": {
+            "$ref": "#/$defs/rawFile"
+          },
+          "missing_reason": {
+            "type": "null"
+          },
+          "quarantine_reason": {
+            "type": "null"
+          },
+          "conflict": {
+            "type": "null"
+          },
+          "replay_of_snapshot_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "observations": {
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "ingestion_state": {
+            "const": "CONFLICT"
+          }
+        },
+        "required": [
+          "ingestion_state"
+        ]
+      },
+      "then": {
+        "properties": {
+          "market_evidence_eligible": {
+            "const": false
+          },
+          "raw_file": {
+            "$ref": "#/$defs/rawFile"
+          },
+          "missing_reason": {
+            "type": "null"
+          },
+          "quarantine_reason": {
+            "type": "null"
+          },
+          "conflict": {
+            "$ref": "#/$defs/conflict"
+          },
+          "replay_of_snapshot_id": {
+            "type": "null"
+          },
+          "observations": {
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "ingestion_state": {
+            "const": "QUARANTINED"
+          }
+        },
+        "required": [
+          "ingestion_state"
+        ]
+      },
+      "then": {
+        "properties": {
+          "market_evidence_eligible": {
+            "const": false
+          },
+          "raw_file": {
+            "$ref": "#/$defs/rawFile"
+          },
+          "missing_reason": {
+            "type": "null"
+          },
+          "quarantine_reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "conflict": {
+            "type": "null"
+          },
+          "replay_of_snapshot_id": {
+            "type": "null"
+          },
+          "observations": {
+            "items": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/observation"
+                },
+                {
+                  "properties": {
+                    "market_evidence_eligible": {
+                      "const": false
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "reportPeriod": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "week_key",
+        "period_start",
+        "period_end",
+        "binding_source",
+        "binding_sha256"
+      ],
+      "properties": {
+        "week_key": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-W(?:0[1-9]|[1-4][0-9]|5[0-3])$"
+        },
+        "period_start": {
+          "type": "string",
+          "format": "date"
+        },
+        "period_end": {
+          "type": "string",
+          "format": "date"
+        },
+        "binding_source": {
+          "enum": [
+            "EMBEDDED_REPORT",
+            "PROVIDER_METADATA",
+            "EMBEDDED_AND_PROVIDER_METADATA"
+          ]
+        },
+        "binding_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "rawFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "file_name",
+        "format",
+        "media_type",
+        "byte_size",
+        "sha256",
+        "report_period_key",
+        "idempotency_key",
+        "retained_path"
+      ],
+      "properties": {
+        "file_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "format": {
+          "enum": [
+            "CSV",
+            "XLSX",
+            "JSON_GZIP"
+          ]
+        },
+        "media_type": {
+          "enum": [
+            "text/csv",
+            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            "application/json"
+          ]
+        },
+        "content_encoding": {
+          "enum": [
+            "gzip"
+          ]
+        },
+        "byte_size": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "report_period_key": {
+          "type": "string",
+          "pattern": "^US:WEEKLY:[0-9]{4}-[0-9]{2}-[0-9]{2}:[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "idempotency_key": {
+          "type": "string",
+          "pattern": "^aba-us-weekly:US:WEEKLY:[0-9]{4}-[0-9]{2}-[0-9]{2}:[0-9]{4}-[0-9]{2}-[0-9]{2}:sha256:[a-f0-9]{64}$"
+        },
+        "retained_path": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "raw_rows",
+        "parsed_rows",
+        "header_fingerprint",
+        "raw_headers",
+        "normalized_headers",
+        "exported_at",
+        "full_export_declared",
+        "previous_four_accepted_row_counts",
+        "previous_four_median_row_count",
+        "minimum_row_count_ratio",
+        "completeness_ratio_to_previous_four_median",
+        "quality_flags"
+      ],
+      "properties": {
+        "raw_rows": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "parsed_rows": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "header_fingerprint": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "raw_headers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "normalized_headers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "exported_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "full_export_declared": {
+          "type": "boolean"
+        },
+        "previous_four_accepted_row_counts": {
+          "type": "array",
+          "maxItems": 4,
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "previous_four_median_row_count": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "minimum_row_count_ratio": {
+          "const": 0.7
+        },
+        "completeness_ratio_to_previous_four_median": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "quality_flags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "observation_retention": {
+          "enum": [
+            "BOUNDED_TOP_CANDIDATE_EVIDENCE"
+          ]
+        },
+        "retained_observation_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "source_click_rows": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "full_report_scanned": {
+          "type": "boolean"
+        },
+        "retained_candidate_limit_per_channel": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "retained_candidate_counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "direct",
+            "reverse"
+          ],
+          "properties": {
+            "direct": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "reverse": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    },
+    "conflict": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "conflict_type",
+        "conflicting_snapshot_ids",
+        "conflicting_sha256",
+        "resolution_status"
+      ],
+      "properties": {
+        "conflict_type": {
+          "enum": [
+            "SAME_PERIOD_DIFFERENT_SHA256",
+            "SAME_OBSERVATION_DIFFERENT_VALUES"
+          ]
+        },
+        "conflicting_snapshot_ids": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "conflicting_sha256": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "uniqueItems": true
+        },
+        "resolution_status": {
+          "const": "UNRESOLVED"
+        }
+      }
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "observation_id",
+        "origin_system",
+        "provider_adapter",
+        "independence_key",
+        "raw_row_number",
+        "search_term",
+        "normalized_search_term",
+        "search_frequency_rank",
+        "clicked_products",
+        "missing_fields",
+        "stage_allocation",
+        "market_evidence_eligible"
+      ],
+      "properties": {
+        "observation_id": {
+          "type": "string",
+          "pattern": "^amazon_aba:US:[0-9]{4}-[0-9]{2}-[0-9]{2}:.+$"
+        },
+        "origin_system": {
+          "const": "amazon_brand_analytics_search_terms"
+        },
+        "provider_adapter": {
+          "type": "string",
+          "minLength": 1
+        },
+        "independence_key": {
+          "type": "string",
+          "pattern": "^amazon_aba:US:[0-9]{4}-[0-9]{2}-[0-9]{2}:.+$"
+        },
+        "raw_row_number": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "search_term": {
+          "type": "string",
+          "minLength": 1
+        },
+        "normalized_search_term": {
+          "type": "string",
+          "minLength": 1
+        },
+        "search_frequency_rank": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "clicked_products": {
+          "type": "array",
+          "maxItems": 3,
+          "items": {
+            "$ref": "#/$defs/clickedProduct"
+          }
+        },
+        "missing_fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "stage_allocation": {
+          "enum": [
+            "DISCOVERY_ONLY",
+            "ANCHOR_ONLY",
+            "ECOSYSTEM_ONLY"
+          ]
+        },
+        "market_evidence_eligible": {
+          "type": "boolean"
+        }
+      }
+    },
+    "clickedProduct": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "position",
+        "asin",
+        "title",
+        "role",
+        "click_share",
+        "conversion_share",
+        "missing_fields"
+      ],
+      "properties": {
+        "position": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "asin": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[A-Z0-9]{10}$"
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "role": {
+          "enum": [
+            "HERO_PRODUCT",
+            "ACCESSORY",
+            "REPLACEMENT",
+            "UNKNOWN"
+          ]
+        },
+        "click_share": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "conversion_share": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "missing_fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      }
+    }
+  }
+}

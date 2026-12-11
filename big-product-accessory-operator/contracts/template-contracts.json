@@ -1,0 +1,302 @@
+{
+  "contract_version": "3.0.0",
+  "placeholder_registry": "contracts/placeholder-registry.json",
+  "templates": {
+    "templates/opportunity-input.template.json": {
+      "format": "json",
+      "schema": "schemas/opportunity-input.schema.json",
+      "required_fields": [
+        "contract_version",
+        "run_id",
+        "decision_scope",
+        "opportunity_id",
+        "hero_product",
+        "context_binding",
+        "marketplace",
+        "currency",
+        "as_of",
+        "timezone",
+        "owner",
+        "review_date",
+        "evidence",
+        "cards",
+        "gates"
+      ],
+      "required_placeholders": [
+        "opportunity_id",
+        "hero_product",
+        "marketplace",
+        "currency",
+        "as_of",
+        "timezone",
+        "owner",
+        "review_date"
+      ]
+    },
+    "templates/reddit-monitor-adapter.template.yaml": {
+      "format": "json-compatible-yaml",
+      "required_fields": [
+        "skill",
+        "business_context",
+        "setup_answers",
+        "schedule",
+        "memory",
+        "monitoring_defaults",
+        "curation_defaults",
+        "reporting",
+        "archive",
+        "monitor_groups",
+        "integration_metadata",
+        "integration_metadata.opportunity_id",
+        "integration_metadata.external_action_status"
+      ],
+      "required_placeholders": [
+        "task_id",
+        "opportunity_id",
+        "hero_product",
+        "marketplace",
+        "timezone",
+        "primary_subreddit"
+      ],
+      "required_array_values": {
+        "integration_metadata.evidence_projection_required_fields": [
+          "evidence_level",
+          "claim_id",
+          "claim_type",
+          "statement",
+          "evidence_type",
+          "source_name",
+          "source_family",
+          "independence_key",
+          "origin_system",
+          "provider_adapter",
+          "observation_id",
+          "stage_allocation",
+          "market_evidence_eligible",
+          "marketplace",
+          "entity_or_query",
+          "as_of",
+          "verified_at",
+          "method",
+          "locator",
+          "citation",
+          "conflict_group_id",
+          "conflict_status"
+        ]
+      }
+    },
+    "templates/competitor-monitor-adapter.template.yaml": {
+      "format": "json-compatible-yaml",
+      "required_fields": [
+        "task_id",
+        "enabled",
+        "priority",
+        "marketplace",
+        "monitor_type",
+        "targets",
+        "targets.asins",
+        "mcp",
+        "cadences",
+        "outputs",
+        "memory",
+        "analysis_layers",
+        "focus",
+        "integration_metadata",
+        "integration_metadata.opportunity_id",
+        "integration_metadata.external_action_status"
+      ],
+      "required_placeholders": [
+        "task_id",
+        "opportunity_id",
+        "hero_product",
+        "marketplace",
+        "currency",
+        "as_of",
+        "asin_1",
+        "asin_2",
+        "owner",
+        "review_date"
+      ],
+      "required_array_values": {
+        "integration_metadata.evidence_projection_required_fields": [
+          "evidence_level",
+          "claim_id",
+          "claim_type",
+          "statement",
+          "evidence_type",
+          "source_name",
+          "source_family",
+          "independence_key",
+          "origin_system",
+          "provider_adapter",
+          "observation_id",
+          "stage_allocation",
+          "market_evidence_eligible",
+          "marketplace",
+          "entity_or_query",
+          "as_of",
+          "verified_at",
+          "method",
+          "locator",
+          "citation",
+          "conflict_group_id",
+          "conflict_status"
+        ]
+      }
+    },
+    "templates/opportunity-candidates.template.json": {
+      "format": "json",
+      "schema": "schemas/opportunity-candidates.schema.json",
+      "required_fields": [
+        "contract_version",
+        "run_id",
+        "route",
+        "source",
+        "marketplace",
+        "as_of",
+        "batch_scope",
+        "snapshot_path",
+        "snapshot_sha256",
+        "candidates"
+      ],
+      "required_placeholders": []
+    },
+    "templates/human-anchor-selection.template.json": {
+      "format": "json",
+      "schema": "schemas/human-anchor-selection.schema.json",
+      "required_fields": [
+        "contract_version",
+        "artifact_type",
+        "selection_id",
+        "candidate_batch",
+        "run_id",
+        "marketplace",
+        "as_of",
+        "status",
+        "selected_candidate_ids",
+        "confirmed_by",
+        "confirmed_at",
+        "notes"
+      ],
+      "required_placeholders": []
+    },
+    "templates/human-anchor-evidence-review.template.json": {
+      "format": "json",
+      "schema": "schemas/human-anchor-evidence-review.schema.json",
+      "required_fields": [
+        "contract_version",
+        "artifact_type",
+        "review_id",
+        "anchor_candidate_id",
+        "run_id",
+        "marketplace",
+        "as_of",
+        "score_input",
+        "review_scope",
+        "evidence_reviews",
+        "status",
+        "reviewed_by",
+        "reviewed_at",
+        "notes"
+      ],
+      "required_placeholders": []
+    },
+    "templates/anchor-identity-resolution.template.json": {
+      "format": "json",
+      "schema": "schemas/anchor-identity-resolution.schema.json",
+      "required_fields": [
+        "contract_version",
+        "artifact_type",
+        "resolution_id",
+        "candidate_batch",
+        "candidate_id",
+        "run_id",
+        "marketplace",
+        "as_of",
+        "status",
+        "resolved_anchor",
+        "resolved_boundary_fields",
+        "resolution_evidence_refs",
+        "resolved_by",
+        "resolved_at",
+        "notes"
+      ],
+      "required_placeholders": []
+    },
+    "templates/qualified-anchor.template.json": {
+      "format": "json",
+      "schema": "schemas/qualified-anchor.schema.json",
+      "required_fields": [
+        "contract_version",
+        "artifact_type",
+        "qualified_anchor_id",
+        "artifact_path",
+        "run_id",
+        "marketplace",
+        "as_of",
+        "generated_at",
+        "selection_provenance",
+        "identity_resolution_provenance",
+        "evidence_review_provenance",
+        "snapshot_provenance",
+        "scoring_provenance",
+        "anchor",
+        "qualification",
+        "qualified_decision"
+      ],
+      "required_placeholders": []
+    },
+    "templates/opportunity-handoff.template.json": {
+      "format": "json",
+      "schema": "schemas/opportunity-handoff.schema.json",
+      "required_fields": [
+        "handoff_contract_version",
+        "handoff_type",
+        "run_id",
+        "route",
+        "source",
+        "marketplace",
+        "as_of",
+        "consumer_contract",
+        "source_artifacts",
+        "candidate_artifact",
+        "provenance",
+        "boundary",
+        "boundary.external_action_status",
+        "boundary.submission_mode",
+        "boundary.external_write_performed"
+      ],
+      "required_placeholders": []
+    },
+    "templates/monitoring-plan.template.yaml": {
+      "format": "json-compatible-yaml",
+      "required_fields": [
+        "monitor_id",
+        "opportunity_id",
+        "marketplace",
+        "scoring_contract_version",
+        "seed_id",
+        "query_manifest",
+        "metric_manifest",
+        "alert_policy",
+        "external_action_status",
+        "schedule",
+        "streams",
+        "triggers",
+        "state",
+        "outputs"
+      ],
+      "required_placeholders": [
+        "task_id",
+        "opportunity_id",
+        "hero_product",
+        "marketplace",
+        "currency",
+        "as_of",
+        "timezone",
+        "owner",
+        "review_date"
+      ]
+    }
+  }
+}

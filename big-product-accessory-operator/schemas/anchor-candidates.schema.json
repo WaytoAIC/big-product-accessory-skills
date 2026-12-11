@@ -1,0 +1,760 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://waytoaic.com/schemas/aba-anchor-candidates-v1.json",
+  "title": "ABA Anchor Candidate Batch",
+  "description": "US weekly ABA machine-candidate and review batch. The machine pool contains at most 30 rows; review targets up to 6 direct-anchor and 4 reverse-compatibility candidates without quota backfilling.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "batch_id",
+    "run_id",
+    "marketplace",
+    "generated_at",
+    "as_of",
+    "source_snapshots",
+    "recurrence_policy",
+    "machine_candidate_limit",
+    "machine_candidates",
+    "review_batch"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "batch_id": {
+      "type": "string",
+      "pattern": "^aba-anchor-review-[0-9]{4}-W(?:0[1-9]|[1-4][0-9]|5[0-3])-[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "marketplace": {
+      "const": "US"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date"
+    },
+    "source_snapshots": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "items": {
+        "$ref": "#/$defs/snapshotRef"
+      }
+    },
+    "recurrence_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lookback_weeks",
+        "minimum_distinct_matching_weeks",
+        "same_week_duplicates_count_once"
+      ],
+      "properties": {
+        "lookback_weeks": {
+          "const": 4
+        },
+        "minimum_distinct_matching_weeks": {
+          "const": 3
+        },
+        "same_week_duplicates_count_once": {
+          "const": true
+        }
+      }
+    },
+    "machine_candidate_limit": {
+      "const": 30
+    },
+    "machine_candidates": {
+      "type": "array",
+      "maxItems": 30,
+      "items": {
+        "$ref": "#/$defs/candidate"
+      }
+    },
+    "review_batch": {
+      "$ref": "#/$defs/reviewBatch"
+    }
+  },
+  "$defs": {
+    "snapshotRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "snapshot_id",
+        "week_key",
+        "raw_sha256",
+        "ingestion_state"
+      ],
+      "properties": {
+        "snapshot_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "week_key": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-W(?:0[1-9]|[1-4][0-9]|5[0-3])$"
+        },
+        "raw_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "ingestion_state": {
+          "const": "ACCEPTED"
+        }
+      }
+    },
+    "anchorIdentity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "brand",
+        "series",
+        "model",
+        "platform",
+        "identity_level",
+        "compatibility_scope",
+        "aliases",
+        "entity_type",
+        "resolution_status",
+        "resolution_basis",
+        "market_type",
+        "model_tree",
+        "selected_model_node_ids"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2
+        },
+        "brand": {
+          "type": "string",
+          "minLength": 1
+        },
+        "series": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "model": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "platform": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "identity_level": {
+          "enum": [
+            "MODEL",
+            "SERIES",
+            "PLATFORM"
+          ]
+        },
+        "compatibility_scope": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "entity_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "resolution_status": {
+          "enum": [
+            "RESOLVED",
+            "PROPOSED"
+          ]
+        },
+        "resolution_basis": {
+          "enum": [
+            "FIXTURE_MODEL_TREE",
+            "FIXTURE_ALIAS",
+            "HEURISTIC",
+            "OFFICIAL_MODEL_TREE",
+            "HUMAN_VERIFIED"
+          ]
+        },
+        "market_type": {
+          "enum": [
+            "AMAZON_NATIVE",
+            "HYBRID",
+            "EXTERNAL"
+          ]
+        },
+        "model_tree": {
+          "$ref": "#/$defs/modelTree"
+        },
+        "selected_model_node_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "uniqueItems": true
+        }
+      },
+      "anyOf": [
+        {
+          "properties": {
+            "model": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "model"
+          ]
+        },
+        {
+          "properties": {
+            "series": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "series"
+          ]
+        },
+        {
+          "properties": {
+            "platform": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "platform"
+          ]
+        }
+      ]
+    },
+    "modelTree": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tree_version",
+        "root_node_ids",
+        "nodes",
+        "compatibility_dimensions",
+        "resolution_notes"
+      ],
+      "properties": {
+        "tree_version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "root_node_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "uniqueItems": true
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/modelNode"
+          }
+        },
+        "compatibility_dimensions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]*$"
+          },
+          "uniqueItems": true
+        },
+        "resolution_notes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "modelNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "node_id",
+        "parent_node_id",
+        "node_type",
+        "canonical_name",
+        "aliases",
+        "attributes",
+        "compatibility_status",
+        "evidence_refs"
+      ],
+      "properties": {
+        "node_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "parent_node_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "node_type": {
+          "enum": [
+            "BRAND",
+            "SERIES",
+            "MODEL",
+            "GENERATION",
+            "MODEL_YEAR",
+            "TRIM",
+            "SIZE",
+            "CAPACITY",
+            "REGION",
+            "HARDWARE_FORM",
+            "INTERFACE",
+            "EDITION",
+            "PLATFORM",
+            "VARIANT"
+          ]
+        },
+        "canonical_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "attributes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/modelAttribute"
+          }
+        },
+        "compatibility_status": {
+          "enum": [
+            "IN_SCOPE",
+            "OUT_OF_SCOPE",
+            "BOUNDARY_ONLY"
+          ]
+        },
+        "evidence_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "modelAttribute": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "value",
+        "evidence_refs"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_refs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "recurrence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lookback_week_keys",
+        "matched_week_keys",
+        "distinct_matching_weeks",
+        "required_distinct_weeks",
+        "status"
+      ],
+      "properties": {
+        "lookback_week_keys": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-W(?:0[1-9]|[1-4][0-9]|5[0-3])$"
+          },
+          "uniqueItems": true
+        },
+        "matched_week_keys": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 4,
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-W(?:0[1-9]|[1-4][0-9]|5[0-3])$"
+          },
+          "uniqueItems": true
+        },
+        "distinct_matching_weeks": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "required_distinct_weeks": {
+          "const": 3
+        },
+        "status": {
+          "enum": [
+            "PASS",
+            "FAIL"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "PASS"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "matched_week_keys": {
+                "minItems": 3,
+                "maxItems": 4
+              },
+              "distinct_matching_weeks": {
+                "minimum": 3,
+                "maximum": 4
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "FAIL"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "matched_week_keys": {
+                "maxItems": 2
+              },
+              "distinct_matching_weeks": {
+                "maximum": 2
+              }
+            }
+          }
+        }
+      ]
+    },
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "candidate_id",
+        "machine_rank",
+        "normalized_anchor_key",
+        "anchor",
+        "observation_refs",
+        "recurrence",
+        "discovery_channel",
+        "stage_allocation",
+        "time_state",
+        "weekly_status",
+        "market_evidence_eligible",
+        "evidence_level",
+        "missing_fields",
+        "exclusion_reasons"
+      ],
+      "properties": {
+        "candidate_id": {
+          "type": "string",
+          "pattern": "^anchor-[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "machine_rank": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        },
+        "normalized_anchor_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "anchor": {
+          "$ref": "#/$defs/anchorIdentity"
+        },
+        "observation_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^amazon_aba:US:[0-9]{4}-[0-9]{2}-[0-9]{2}:.+$"
+          },
+          "uniqueItems": true
+        },
+        "recurrence": {
+          "$ref": "#/$defs/recurrence"
+        },
+        "discovery_channel": {
+          "enum": [
+            "DIRECT_ANCHOR",
+            "REVERSE_COMPATIBILITY"
+          ]
+        },
+        "stage_allocation": {
+          "enum": [
+            "ANCHOR_ONLY",
+            "ECOSYSTEM_ONLY"
+          ]
+        },
+        "time_state": {
+          "enum": [
+            "ABA_OBSERVED",
+            "ENTITY_RESOLVED",
+            "REPEAT_OBSERVED",
+            "VALIDATION_READY"
+          ]
+        },
+        "weekly_status": {
+          "enum": [
+            "NEW",
+            "CONTINUING",
+            "REENTERED",
+            "not_observed_in_report"
+          ]
+        },
+        "market_evidence_eligible": {
+          "const": true
+        },
+        "evidence_level": {
+          "enum": [
+            "E1",
+            "E2",
+            "E3"
+          ]
+        },
+        "missing_fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "exclusion_reasons": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "discovery_channel": {
+                "const": "DIRECT_ANCHOR"
+              }
+            },
+            "required": [
+              "discovery_channel"
+            ]
+          },
+          "then": {
+            "properties": {
+              "stage_allocation": {
+                "const": "ANCHOR_ONLY"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "discovery_channel": {
+                "const": "REVERSE_COMPATIBILITY"
+              }
+            },
+            "required": [
+              "discovery_channel"
+            ]
+          },
+          "then": {
+            "properties": {
+              "stage_allocation": {
+                "const": "ECOSYSTEM_ONLY"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "reviewSelection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "candidate_id",
+        "review_rank",
+        "discovery_channel",
+        "recurrence_status",
+        "selection_reason"
+      ],
+      "properties": {
+        "candidate_id": {
+          "type": "string",
+          "pattern": "^anchor-[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "review_rank": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "discovery_channel": {
+          "enum": [
+            "DIRECT_ANCHOR",
+            "REVERSE_COMPATIBILITY"
+          ]
+        },
+        "recurrence_status": {
+          "enum": [
+            "PASS",
+            "FAIL"
+          ]
+        },
+        "selection_reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "reviewBatch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "review_limit",
+        "target_direct_anchor",
+        "target_reverse_compatibility",
+        "force_exact_total",
+        "backfill_policy",
+        "shortlist"
+      ],
+      "properties": {
+        "review_limit": {
+          "const": 10
+        },
+        "target_direct_anchor": {
+          "const": 6
+        },
+        "target_reverse_compatibility": {
+          "const": 4
+        },
+        "force_exact_total": {
+          "const": false
+        },
+        "backfill_policy": {
+          "const": "DO_NOT_BACKFILL"
+        },
+        "shortlist": {
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "$ref": "#/$defs/reviewSelection"
+          },
+          "allOf": [
+            {
+              "contains": {
+                "properties": {
+                  "discovery_channel": {
+                    "const": "DIRECT_ANCHOR"
+                  }
+                },
+                "required": [
+                  "discovery_channel"
+                ]
+              },
+              "minContains": 0,
+              "maxContains": 6
+            },
+            {
+              "contains": {
+                "properties": {
+                  "discovery_channel": {
+                    "const": "REVERSE_COMPATIBILITY"
+                  }
+                },
+                "required": [
+                  "discovery_channel"
+                ]
+              },
+              "minContains": 0,
+              "maxContains": 4
+            }
+          ]
+        }
+      }
+    }
+  }
+}

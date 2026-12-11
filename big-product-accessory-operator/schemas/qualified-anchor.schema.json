@@ -1,0 +1,936 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://waytoaic.com/schemas/big-product-accessory-qualified-anchor-v1.json",
+  "title": "Big Product Accessory Qualified Anchor",
+  "description": "Stage 2 machine contract for one qualified anchor. Relative paths are resolved from this artifact's directory. opportunity-candidates bind one batch to qualified_anchor_id and artifact SHA-256.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "artifact_type",
+    "qualified_anchor_id",
+    "artifact_path",
+    "run_id",
+    "marketplace",
+    "as_of",
+    "generated_at",
+    "selection_provenance",
+    "identity_resolution_provenance",
+    "evidence_review_provenance",
+    "snapshot_provenance",
+    "scoring_provenance",
+    "anchor",
+    "qualification",
+    "qualified_decision"
+  ],
+  "properties": {
+    "contract_version": {
+      "const": "1.0.0"
+    },
+    "artifact_type": {
+      "const": "QualifiedAnchor"
+    },
+    "qualified_anchor_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "artifact_path": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Self-reference resolved from this artifact's directory; normally the output file name. A sibling opportunity batch stores its own relative reference separately."
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "marketplace": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}$"
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "selection_provenance": {
+      "$ref": "#/$defs/selectionProvenance"
+    },
+    "identity_resolution_provenance": {
+      "$ref": "#/$defs/identityResolutionProvenance"
+    },
+    "evidence_review_provenance": {
+      "$ref": "#/$defs/evidenceReviewProvenance"
+    },
+    "snapshot_provenance": {
+      "$ref": "#/$defs/snapshotProvenance"
+    },
+    "scoring_provenance": {
+      "$ref": "#/$defs/scoringProvenance"
+    },
+    "anchor": {
+      "$ref": "#/$defs/anchor"
+    },
+    "qualification": {
+      "$ref": "#/$defs/qualification"
+    },
+    "qualified_decision": {
+      "const": "ADVANCE"
+    }
+  },
+  "$defs": {
+    "selectionProvenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "selection_id",
+        "artifact_path",
+        "sha256",
+        "status",
+        "confirmed_by",
+        "confirmed_at"
+      ],
+      "properties": {
+        "selection_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "artifact_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "status": {
+          "const": "CONFIRMED"
+        },
+        "confirmed_by": {
+          "type": "string",
+          "minLength": 1
+        },
+        "confirmed_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "evidenceReviewProvenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "review_id",
+        "artifact_path",
+        "sha256",
+        "status",
+        "reviewed_by",
+        "reviewed_at"
+      ],
+      "properties": {
+        "review_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "artifact_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "status": {
+          "const": "CONFIRMED"
+        },
+        "reviewed_by": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reviewed_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "identityResolutionProvenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "resolution_id",
+        "artifact_path",
+        "sha256",
+        "status",
+        "resolved_by",
+        "resolved_at"
+      ],
+      "properties": {
+        "resolution_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "artifact_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "status": {
+          "const": "CONFIRMED"
+        },
+        "resolved_by": {
+          "type": "string",
+          "minLength": 1
+        },
+        "resolved_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "snapshotProvenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+      "snapshot_id",
+      "snapshot_path",
+      "sha256",
+      "raw_file_path",
+      "raw_file_sha256",
+      "origin_system",
+        "provider_adapter",
+        "source_observation_ids"
+      ],
+      "properties": {
+        "snapshot_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "snapshot_path": {
+          "type": "string",
+          "minLength": 1
+        },
+      "sha256": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      },
+      "raw_file_path": {
+        "type": "string",
+        "minLength": 1
+      },
+      "raw_file_sha256": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      },
+        "origin_system": {
+          "type": "string",
+          "minLength": 1
+        },
+        "provider_adapter": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_observation_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "scoringProvenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "input_path",
+        "input_sha256",
+        "result_path",
+        "result_sha256",
+        "run_id",
+        "opportunity_id",
+        "decision_scope",
+        "decision"
+      ],
+      "properties": {
+        "input_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "input_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "result_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "result_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "opportunity_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "decision_scope": {
+          "const": "anchor"
+        },
+        "decision": {
+          "const": "ADVANCE"
+        }
+      }
+    },
+    "anchor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "anchor_id",
+        "identity",
+        "aliases",
+        "model_tree",
+        "selected_model_node_ids",
+        "resolution_status",
+        "market_type"
+      ],
+      "properties": {
+        "anchor_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "identity": {
+          "$ref": "#/$defs/identity"
+        },
+        "aliases": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/alias"
+          }
+        },
+        "model_tree": {
+          "$ref": "#/$defs/modelTree"
+        },
+        "selected_model_node_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          }
+        },
+        "resolution_status": {
+          "enum": [
+            "RESOLVED",
+            "RESOLVED_WITH_EXCLUSIONS"
+          ]
+        },
+        "market_type": {
+          "enum": [
+            "AMAZON_NATIVE",
+            "HYBRID",
+            "EXTERNAL"
+          ]
+        }
+      }
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "canonical_name",
+        "brand",
+        "series",
+        "model",
+        "platform",
+        "generation",
+        "model_year",
+        "size",
+        "region",
+        "variant",
+      "identity_level",
+      "compatibility_scope",
+      "exclusions",
+      "anchor_asin_status",
+      "identifiers"
+      ],
+      "properties": {
+        "canonical_name": {
+          "type": "string",
+          "minLength": 2
+        },
+        "brand": {
+          "type": "string",
+          "minLength": 1
+        },
+        "series": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "model": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "platform": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "generation": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "model_year": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "size": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "region": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "variant": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "identity_level": {
+          "enum": [
+            "MODEL",
+            "SERIES",
+            "PLATFORM"
+          ]
+        },
+        "compatibility_scope": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+      "exclusions": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+      },
+      "anchor_asin_status": {
+        "enum": [
+          "KNOWN",
+          "UNKNOWN",
+          "NOT_APPLICABLE"
+        ]
+      },
+      "identifiers": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/identifier"
+          }
+        }
+      },
+    "allOf": [
+      {
+        "if": {
+          "properties": {
+            "anchor_asin_status": {
+              "const": "KNOWN"
+            }
+          },
+          "required": [
+            "anchor_asin_status"
+          ]
+        },
+        "then": {
+          "properties": {
+            "identifiers": {
+              "contains": {
+                "properties": {
+                  "type": {
+                    "const": "ASIN"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              },
+              "minContains": 1
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "anchor_asin_status": {
+              "enum": [
+                "UNKNOWN",
+                "NOT_APPLICABLE"
+              ]
+            }
+          },
+          "required": [
+            "anchor_asin_status"
+          ]
+        },
+        "then": {
+          "properties": {
+            "identifiers": {
+              "contains": {
+                "properties": {
+                  "type": {
+                    "const": "ASIN"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              },
+              "minContains": 0,
+              "maxContains": 0
+            }
+          }
+        }
+      }
+    ],
+    "anyOf": [
+        {
+          "required": [
+            "model"
+          ],
+          "properties": {
+            "model": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "required": [
+            "series"
+          ],
+          "properties": {
+            "series": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "required": [
+            "platform"
+          ],
+          "properties": {
+            "platform": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      ]
+    },
+    "identifier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "value",
+        "marketplace"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "ASIN",
+            "OFFICIAL_SKU",
+            "MODEL_NUMBER",
+            "PLATFORM_CODE",
+            "OTHER"
+          ]
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1
+        },
+        "marketplace": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[A-Z]{2}$"
+        }
+      }
+    },
+    "alias": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "alias_type",
+        "marketplace"
+      ],
+      "properties": {
+        "value": {
+          "type": "string",
+          "minLength": 1
+        },
+        "alias_type": {
+          "enum": [
+            "OFFICIAL_NAME",
+            "MODEL_NUMBER",
+            "REGIONAL_NAME",
+            "SEARCH_ALIAS",
+            "COMMON_NAME"
+          ]
+        },
+        "marketplace": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[A-Z]{2}$"
+        }
+      }
+    },
+    "modelTree": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tree_version",
+        "root_node_ids",
+        "nodes",
+        "compatibility_dimensions",
+        "resolution_notes"
+      ],
+      "properties": {
+        "tree_version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "root_node_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          }
+        },
+        "nodes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/modelNode"
+          }
+        },
+        "compatibility_dimensions": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "BRAND",
+              "SERIES",
+              "MODEL",
+              "GENERATION",
+              "MODEL_YEAR",
+              "TRIM",
+              "SIZE",
+              "CAPACITY",
+              "REGION",
+              "HARDWARE_FORM",
+              "INTERFACE",
+              "EDITION",
+              "PLATFORM",
+              "VARIANT",
+              "OTHER"
+            ]
+          }
+        },
+        "resolution_notes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "modelNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "node_id",
+        "parent_node_id",
+        "node_type",
+        "canonical_name",
+        "aliases",
+        "attributes",
+        "compatibility_status",
+        "evidence_refs"
+      ],
+      "properties": {
+        "node_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "parent_node_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "node_type": {
+          "enum": [
+            "BRAND",
+            "SERIES",
+            "MODEL",
+            "GENERATION",
+            "MODEL_YEAR",
+            "TRIM",
+            "SIZE",
+            "CAPACITY",
+            "REGION",
+            "HARDWARE_FORM",
+            "INTERFACE",
+            "EDITION",
+            "PLATFORM",
+            "VARIANT"
+          ]
+        },
+        "canonical_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "aliases": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "attributes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/modelAttribute"
+          }
+        },
+        "compatibility_status": {
+          "enum": [
+            "IN_SCOPE",
+            "OUT_OF_SCOPE",
+            "BOUNDARY_ONLY"
+          ]
+        },
+        "evidence_refs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "modelAttribute": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "value",
+        "evidence_refs"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_refs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "qualification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scoring_contract_version",
+        "scoring_contract_sha256",
+        "card",
+        "score",
+        "coverage",
+        "dimensions"
+      ],
+      "properties": {
+        "scoring_contract_version": {
+          "const": "3.0.0"
+        },
+        "scoring_contract_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "card": {
+          "const": "anchor"
+        },
+        "score": {
+          "type": "number",
+          "minimum": 75,
+          "maximum": 100
+        },
+        "coverage": {
+          "type": "number",
+          "minimum": 80,
+          "maximum": 100
+        },
+        "dimensions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "identity",
+            "demand",
+            "model_search",
+            "lifecycle",
+            "usage_community",
+            "accessory_propensity"
+          ],
+          "properties": {
+            "identity": {
+              "$ref": "#/$defs/qualificationDimension"
+            },
+            "demand": {
+              "$ref": "#/$defs/qualificationDimension"
+            },
+            "model_search": {
+              "$ref": "#/$defs/qualificationDimension"
+            },
+            "lifecycle": {
+              "$ref": "#/$defs/qualificationDimension"
+            },
+            "usage_community": {
+              "$ref": "#/$defs/qualificationDimension"
+            },
+            "accessory_propensity": {
+              "$ref": "#/$defs/qualificationDimension"
+            }
+          }
+        }
+      }
+    },
+    "qualificationDimension": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "score",
+        "coverage",
+        "evidence_refs"
+      ],
+      "properties": {
+        "score": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 4
+        },
+        "coverage": {
+          "enum": [
+            0,
+            100
+          ]
+        },
+        "evidence_refs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "score": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4
+            },
+            "coverage": {
+              "const": 100
+            },
+            "evidence_refs": {
+              "minItems": 1
+            }
+          }
+        },
+        {
+          "properties": {
+            "score": {
+              "const": null
+            },
+            "coverage": {
+              "const": 0
+            },
+            "evidence_refs": {
+              "maxItems": 0
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "contract_version": "1.0.0",
+  "artifact_type": "QualifiedAnchor",
+  "qualified_anchor_id": "anchor-example-model-us-generation-1",
+  "artifact_path": "qualified-anchor.json",
+  "run_id": "RUN-YYYY-WW-EXAMPLE",
+  "marketplace": "US",
+  "as_of": "2026-01-01",
+  "generated_at": "2026-01-01T00:00:00Z",
+  "selection_provenance": {
+    "selection_id": "select-example-2026-w01",
+    "artifact_path": "human-anchor-selection.json",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "status": "CONFIRMED",
+    "confirmed_by": "human-reviewer",
+    "confirmed_at": "2026-01-04T09:00:00+08:00"
+  },
+  "identity_resolution_provenance": {
+    "resolution_id": "resolve-example-model-us",
+    "artifact_path": "anchor-identity-resolution.json",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "status": "CONFIRMED",
+    "resolved_by": "human-reviewer",
+    "resolved_at": "2026-01-04T09:15:00+08:00"
+  },
+  "evidence_review_provenance": {
+    "review_id": "review-example-anchor-evidence",
+    "artifact_path": "human-anchor-evidence-review.json",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "status": "CONFIRMED",
+    "reviewed_by": "human-evidence-reviewer",
+    "reviewed_at": "2026-01-04T10:00:00+08:00"
+  },
+  "snapshot_provenance": {
+    "snapshot_id": "aba-us-2026-W01-example",
+    "snapshot_path": "aba-snapshots/2026-W01/snapshot.json",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "raw_file_path": "aba-snapshots/2026-W01/raw/aba.csv",
+    "raw_file_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "origin_system": "amazon_brand_analytics_search_terms",
+    "provider_adapter": "lingxing_erp_openapi",
+    "source_observation_ids": [
+      "amazon_aba:US:2026-01-03:example model"
+    ]
+  },
+  "scoring_provenance": {
+    "input_path": "anchor-score-input.json",
+    "input_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "result_path": "anchor-score-result.json",
+    "result_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "run_id": "RUN-ABA-US-2026-W31-001",
+    "opportunity_id": "anchor-example-model-us-generation-1",
+    "decision_scope": "anchor",
+    "decision": "ADVANCE"
+  },
+  "anchor": {
+    "anchor_id": "anchor-example-model-us-generation-1",
+    "identity": {
+      "canonical_name": "Example Brand Model Generation 1",
+      "brand": "Example Brand",
+      "series": "Example Series",
+      "model": "Example Model",
+      "platform": null,
+      "generation": "Generation 1",
+      "model_year": null,
+      "size": null,
+      "region": "US",
+      "variant": null,
+      "identity_level": "MODEL",
+      "compatibility_scope": [
+        "Example Model / Generation 1 / US"
+      ],
+      "exclusions": [
+        "Example Model Generation 2"
+      ],
+      "anchor_asin_status": "UNKNOWN",
+      "identifiers": [
+        {
+          "type": "MODEL_NUMBER",
+          "value": "EXAMPLE-M1-US",
+          "marketplace": "US"
+        }
+      ]
+    },
+    "aliases": [
+      {
+        "value": "Example M1",
+        "alias_type": "SEARCH_ALIAS",
+        "marketplace": "US"
+      }
+    ],
+    "model_tree": {
+      "tree_version": "1.0.0",
+      "root_node_ids": [
+        "example-brand"
+      ],
+      "nodes": [
+        {
+          "node_id": "example-brand",
+          "parent_node_id": null,
+          "node_type": "BRAND",
+          "canonical_name": "Example Brand",
+          "aliases": [],
+          "attributes": [],
+          "compatibility_status": "BOUNDARY_ONLY",
+          "evidence_refs": [
+            "EV-IDENTITY-OFFICIAL"
+          ]
+        },
+        {
+          "node_id": "example-model-generation-1-us",
+          "parent_node_id": "example-brand",
+          "node_type": "MODEL",
+          "canonical_name": "Example Model Generation 1",
+          "aliases": [
+            "Example M1"
+          ],
+          "attributes": [
+            {
+              "name": "region",
+              "value": "US",
+              "evidence_refs": [
+                "EV-IDENTITY-OFFICIAL"
+              ]
+            },
+            {
+              "name": "generation",
+              "value": "Generation 1",
+              "evidence_refs": [
+                "EV-IDENTITY-OFFICIAL"
+              ]
+            }
+          ],
+          "compatibility_status": "IN_SCOPE",
+          "evidence_refs": [
+            "EV-IDENTITY-OFFICIAL"
+          ]
+        }
+      ],
+      "compatibility_dimensions": [
+        "MODEL",
+        "GENERATION",
+        "REGION"
+      ],
+      "resolution_notes": [
+        "Generation 2 is excluded until its dimensions are independently verified."
+      ]
+    },
+    "selected_model_node_ids": [
+      "example-model-generation-1-us"
+    ],
+    "resolution_status": "RESOLVED_WITH_EXCLUSIONS",
+    "market_type": "AMAZON_NATIVE"
+  },
+  "qualification": {
+    "scoring_contract_version": "3.0.0",
+    "scoring_contract_sha256": "af01c92c1287785e2bf1b785049af1da942f7f34018b866694a66175d5a7f970",
+    "card": "anchor",
+    "score": 80,
+    "coverage": 100,
+    "dimensions": {
+      "identity": {
+        "score": 4,
+        "coverage": 100,
+        "evidence_refs": [
+          "EV-IDENTITY-OFFICIAL"
+        ]
+      },
+      "demand": {
+        "score": 3,
+        "coverage": 100,
+        "evidence_refs": [
+          "EV-DEMAND-ABA"
+        ]
+      },
+      "model_search": {
+        "score": 3,
+        "coverage": 100,
+        "evidence_refs": [
+          "EV-MODEL-SEARCH-ABA"
+        ]
+      },
+      "lifecycle": {
+        "score": 3,
+        "coverage": 100,
+        "evidence_refs": [
+          "EV-LIFECYCLE-TREND"
+        ]
+      },
+      "usage_community": {
+        "score": 3,
+        "coverage": 100,
+        "evidence_refs": [
+          "EV-USAGE-COMMUNITY"
+        ]
+      },
+      "accessory_propensity": {
+        "score": 3,
+        "coverage": 100,
+        "evidence_refs": [
+          "EV-ACCESSORY-VOC"
+        ]
+      }
+    }
+  },
+  "qualified_decision": "ADVANCE"
+}

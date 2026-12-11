@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://waytoaic.com/schemas/big-product-accessory-anchor-identity-resolution-v1.json",
+  "title": "Anchor Identity Resolution",
+  "description": "Human-reviewed model-tree and compatibility-boundary resolution for one machine-discovered anchor candidate. The resolved_anchor object is additionally validated against anchor-candidates.schema.json#/$defs/anchor by build_qualified_anchor.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "artifact_type",
+    "resolution_id",
+    "candidate_batch",
+    "candidate_id",
+    "run_id",
+    "marketplace",
+    "as_of",
+    "status",
+    "resolved_anchor",
+    "resolved_boundary_fields",
+    "resolution_evidence_refs",
+    "proposal_corrections",
+    "resolved_by",
+    "resolved_at",
+    "notes"
+  ],
+  "properties": {
+    "contract_version": {
+      "const": "1.0.0"
+    },
+    "artifact_type": {
+      "const": "AnchorIdentityResolution"
+    },
+    "resolution_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "candidate_batch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact_path",
+        "sha256",
+        "batch_id"
+      ],
+      "properties": {
+        "artifact_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "batch_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "candidate_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "marketplace": {
+      "const": "US"
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "const": "CONFIRMED"
+    },
+    "resolved_anchor": {
+      "type": "object"
+    },
+    "resolved_boundary_fields": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "resolution_evidence_refs": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "proposal_corrections": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "field",
+          "proposed_value",
+          "resolved_value",
+          "reason",
+          "evidence_refs"
+        ],
+        "properties": {
+          "field": {
+            "enum": [
+              "brand",
+              "series",
+              "model",
+              "platform",
+              "entity_type",
+              "market_type"
+            ]
+          },
+          "proposed_value": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "resolved_value": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_refs": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "resolved_by": {
+      "type": "string",
+      "minLength": 1
+    },
+    "resolved_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

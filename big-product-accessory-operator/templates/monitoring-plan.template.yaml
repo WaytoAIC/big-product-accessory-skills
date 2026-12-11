@@ -1,0 +1,169 @@
+{
+  "schema_version": "3.0.0",
+  "enabled": false,
+  "monitor_id": "{{task_id}}",
+  "task_id": "{{task_id}}",
+  "opportunity_id": "{{opportunity_id}}",
+  "hypothesis_id": null,
+  "sku_id": null,
+  "hero_product": "{{hero_product}}",
+  "compatibility_scope": [
+    "UNKNOWN: define exact model/version/region before enabling"
+  ],
+  "marketplace": "{{marketplace}}",
+  "currency": "{{currency}}",
+  "as_of": "{{as_of}}",
+  "timezone": "{{timezone}}",
+  "owner": "{{owner}}",
+  "review_date": "{{review_date}}",
+  "scoring_contract_version": "3.0.0",
+  "seed_id": null,
+  "query_manifest": [],
+  "metric_manifest": [],
+  "alert_policy": {
+    "external_action_status": "NOT_AUTHORIZED",
+    "never_auto_decisions": [
+      "ADVANCE",
+      "PILOT",
+      "NO_GO",
+      "SCALE"
+    ],
+    "allowed_trigger_decisions": [
+      "HOLD"
+    ]
+  },
+  "external_action_status": "NOT_AUTHORIZED",
+  "evidence_ids": [],
+  "schedule": {
+    "enabled": false,
+    "mode": "manual",
+    "daily": {
+      "enabled": false,
+      "time": null
+    },
+    "weekly": {
+      "enabled": false,
+      "day": null,
+      "time": null
+    },
+    "monthly": {
+      "enabled": false,
+      "day": null,
+      "time": null
+    }
+  },
+  "collection_phases": {
+    "baseline_seed": {
+      "enabled": false,
+      "lookback_window": null
+    },
+    "incremental_delta": {
+      "enabled": false,
+      "since_checkpoint": true
+    },
+    "periodic_synthesis": {
+      "enabled": false,
+      "window": null
+    }
+  },
+  "streams": {
+    "hero_product_trajectory": {
+      "enabled": false,
+      "metrics": [
+        "sales_or_rank_trend",
+        "search_trend",
+        "launch_or_discontinuation",
+        "recall_or_version_change"
+      ]
+    },
+    "accessory_market": {
+      "enabled": false,
+      "metrics": [
+        "price",
+        "coupon",
+        "sales_or_rank",
+        "review_velocity",
+        "rating",
+        "keyword",
+        "traffic",
+        "stock_status"
+      ]
+    },
+    "voc": {
+      "enabled": false,
+      "metrics": [
+        "pain_point",
+        "buying_intent",
+        "workaround",
+        "competitor_migration",
+        "compatibility_confusion"
+      ]
+    },
+    "official_and_risk": {
+      "enabled": false,
+      "metrics": [
+        "official_accessory_change",
+        "model_or_firmware_change",
+        "policy_or_ip_signal",
+        "safety_or_compliance_signal"
+      ]
+    },
+    "post_launch": {
+      "enabled": false,
+      "metrics": [
+        "conversion",
+        "ad_cost",
+        "return_rate_and_reason",
+        "review_and_support_issue",
+        "operating_margin"
+      ]
+    }
+  },
+  "triggers": [
+    {
+      "trigger_id": "",
+      "hypothesis_id": "",
+      "sku_id": "",
+      "metric_or_event": "",
+      "operator": "",
+      "threshold": null,
+      "window": "",
+      "minimum_independent_sources": null,
+      "minimum_evidence_level": "E2",
+      "decision_on_trigger": "HOLD",
+      "action": "",
+      "owner": "{{owner}}",
+      "review_date": "{{review_date}}"
+    }
+  ],
+  "allowed_decisions": [
+    "ADVANCE",
+    "PILOT",
+    "HOLD",
+    "NO_GO",
+    "SCALE"
+  ],
+  "never_auto_decisions": [
+    "ADVANCE",
+    "PILOT",
+    "NO_GO",
+    "SCALE"
+  ],
+  "state": {
+    "baseline_completed_at": null,
+    "last_successful_run_at": null,
+    "last_checkpoint": null,
+    "last_error": null,
+    "dedupe_ledger": "",
+    "signal_ledger": "",
+    "hypothesis_ledger": "",
+    "decision_log": ""
+  },
+  "outputs": {
+    "collection_manifest": "",
+    "evidence_ledger": "",
+    "alert_report": "",
+    "synthesis_report": "",
+    "action_log": ""
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/big-product-accessory/human-anchor-evidence-review.schema.json",
+  "title": "Human Anchor Evidence Review",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "artifact_type",
+    "review_id",
+    "anchor_candidate_id",
+    "run_id",
+    "marketplace",
+    "as_of",
+    "score_input",
+    "review_scope",
+    "evidence_reviews",
+    "status",
+    "reviewed_by",
+    "reviewed_at",
+    "notes"
+  ],
+  "properties": {
+    "contract_version": {
+      "const": "1.0.0"
+    },
+    "artifact_type": {
+      "const": "HumanAnchorEvidenceReview"
+    },
+    "review_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "anchor_candidate_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "marketplace": {
+      "const": "US"
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date"
+    },
+    "score_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact_path",
+        "sha256"
+      ],
+      "properties": {
+        "artifact_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "review_scope": {
+      "const": "SOURCE_LOCATOR_OBJECT_MARKET_TIME_WINDOW"
+    },
+    "evidence_reviews": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "evidence_id",
+          "source_verified",
+          "locator_verified",
+          "object_market_time_verified",
+          "review_notes"
+        ],
+        "properties": {
+          "evidence_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_verified": {
+            "const": true
+          },
+          "locator_verified": {
+            "const": true
+          },
+          "object_market_time_verified": {
+            "const": true
+          },
+          "review_notes": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "status": {
+      "const": "CONFIRMED"
+    },
+    "reviewed_by": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reviewed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

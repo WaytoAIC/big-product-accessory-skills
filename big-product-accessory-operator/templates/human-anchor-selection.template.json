@@ -1,0 +1,22 @@
+{
+  "contract_version": "1.0.0",
+  "artifact_type": "HumanAnchorSelection",
+  "selection_id": "select-example-2026-w01",
+  "candidate_batch": {
+    "artifact_path": "anchor-candidates.json",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "batch_id": "aba-anchor-review-2026-W01-us"
+  },
+  "run_id": "RUN-ABA-US-2026-W01",
+  "marketplace": "US",
+  "as_of": "2026-01-03",
+  "status": "CONFIRMED",
+  "selected_candidate_ids": [
+    "anchor-example-model-us-generation-1"
+  ],
+  "confirmed_by": "human-reviewer",
+  "confirmed_at": "2026-01-04T09:00:00+08:00",
+  "notes": [
+    "Selected for Stage 2 evidence validation; this does not authorize procurement or launch."
+  ]
+}

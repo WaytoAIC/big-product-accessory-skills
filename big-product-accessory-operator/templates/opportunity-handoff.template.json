@@ -1,0 +1,80 @@
+{
+  "handoff_contract_version": "1.0.0",
+  "handoff_type": "OPPORTUNITY_ONLY",
+  "run_id": "RUN-YYYY-WW-EXAMPLE",
+  "route": "Example Model 配件",
+  "source": "Amazon ABA",
+  "marketplace": "US",
+  "as_of": "2026-01-01",
+  "consumer_contract": {
+    "owner": "downstream-consumer",
+    "reference": "downstream-consumer/README.md",
+    "validation_status": "LOCAL_PROJECTION_ONLY"
+  },
+  "consumer_registration_status": "NOT_REGISTERED",
+  "source_artifacts": {
+    "opportunity_candidates": {
+      "path": "../opportunity-candidates.json",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "qualified_anchor": {
+      "path": "../qualified-anchor.json",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  "candidate_artifact": {
+    "path": "candidates.json",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "candidate_count": 1
+  },
+  "provenance": [
+    {
+      "candidate_key": "0000000000000000000000000000000000000000000000000000000000000000",
+      "opportunity_id": "replace-with-confirmed-opportunity",
+      "snapshot_path": "../qualified-anchor.json",
+      "qualified_anchor_ref": {
+        "qualified_anchor_id": "anchor-example-model-us-generation-1",
+        "artifact_path": "../qualified-anchor.json",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "qualified_decision": "ADVANCE",
+        "score": 80,
+        "coverage": 100
+      },
+      "model_node_ids": [
+        "example-model-generation-1-us"
+      ],
+      "scoring_provenance": {
+        "input_path": "../ecosystem-score-input.json",
+        "input_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "result_path": "../ecosystem-score-result.json",
+        "result_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "run_id": "RUN-YYYY-WW-EXAMPLE",
+        "opportunity_id": "replace-with-confirmed-opportunity",
+        "decision_scope": "ecosystem",
+        "decision": "ADVANCE"
+      },
+      "compatibility_scope": [
+        "replace-with-exact-model-generation-region"
+      ],
+      "anchor_asin_status": "UNKNOWN",
+      "evidence_ids": [
+        "EV-REPLACE"
+      ],
+      "competitor_role_evidence_ids": [
+        "EV-COMPETITOR-ROLE"
+      ],
+      "research_decision": "ADVANCE",
+      "human_confirmation_status": "CONFIRMED",
+      "limitations": []
+    }
+  ],
+  "boundary": {
+    "external_action_status": "NOT_AUTHORIZED",
+    "submission_mode": "DRY_RUN_ONLY",
+    "external_write_performed": false,
+    "prohibited_actions": [
+      "PURCHASE_SAMPLE_LIST_LAUNCH_SCALE",
+      "DOWNSTREAM_POOL_WRITE"
+    ]
+  }
+}

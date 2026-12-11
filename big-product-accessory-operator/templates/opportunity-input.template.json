@@ -1,0 +1,164 @@
+{
+  "contract_version": "3.0.0",
+  "run_id": "RUN-REPLACE-WITH-UNIQUE-ID",
+  "decision_scope": "anchor",
+  "opportunity_id": "{{opportunity_id}}",
+  "hero_product": {
+    "name": "{{hero_product}}",
+    "brand": null,
+    "model": null,
+    "series": null,
+    "market_type": "AMAZON_NATIVE",
+    "compatibility_scope": [
+      "UNKNOWN: define exact model/version/region before scoring"
+    ]
+  },
+  "context_binding": null,
+  "marketplace": "{{marketplace}}",
+  "currency": "{{currency}}",
+  "as_of": "{{as_of}}",
+  "timezone": "{{timezone}}",
+  "owner": "{{owner}}",
+  "review_date": "{{review_date}}",
+  "evidence": [],
+  "cards": {
+    "anchor": {
+      "dimensions": {
+        "identity": {
+          "value": null,
+          "evidence_refs": [],
+          "notes": null
+        },
+        "demand": {
+          "value": null,
+          "evidence_refs": [],
+          "notes": null
+        },
+        "model_search": {
+          "value": null,
+          "evidence_refs": [],
+          "notes": null
+        },
+        "lifecycle": {
+          "value": null,
+          "evidence_refs": [],
+          "notes": null
+        },
+        "usage_community": {
+          "value": null,
+          "evidence_refs": [],
+          "notes": null
+        },
+        "accessory_propensity": {
+          "value": null,
+          "evidence_refs": [],
+          "notes": null
+        }
+      }
+    },
+    "ecosystem": {
+      "dimensions": {
+        "accessory_search": {
+          "value": null,
+          "evidence_refs": [],
+          "notes": null
+        },
+        "commercial_proof": {
+          "value": null,
+          "evidence_refs": [],
+          "notes": null
+        },
+        "repeated_unmet_need": {
+          "value": null,
+          "evidence_refs": [],
+          "notes": null
+        },
+        "third_party_openness": {
+          "value": null,
+          "evidence_refs": [],
+          "notes": null
+        },
+        "contestability": {
+          "value": null,
+          "evidence_refs": [],
+          "notes": null
+        },
+        "timing": {
+          "value": null,
+          "evidence_refs": [],
+          "notes": null
+        }
+      }
+    },
+    "sku": {
+      "dimensions": {
+        "pain_purchase_intent": {
+          "value": null,
+          "evidence_refs": [],
+          "notes": null
+        },
+        "solution_value": {
+          "value": null,
+          "evidence_refs": [],
+          "notes": null
+        },
+        "compatibility_control": {
+          "value": null,
+          "evidence_refs": [],
+          "notes": null
+        },
+        "prototype_ux": {
+          "value": null,
+          "evidence_refs": [],
+          "notes": null
+        },
+        "supply_quality": {
+          "value": null,
+          "evidence_refs": [],
+          "notes": null
+        },
+        "unit_economics": {
+          "value": null,
+          "evidence_refs": [],
+          "notes": null
+        },
+        "risk_readiness": {
+          "value": null,
+          "evidence_refs": [],
+          "notes": null
+        },
+        "listing_clarity": {
+          "value": null,
+          "evidence_refs": [],
+          "notes": null
+        }
+      }
+    }
+  },
+  "gates": {
+    "hard_vetoes": [],
+    "conditional_holds": [],
+    "execution": {
+      "prototype_ux": {
+        "status": "UNKNOWN",
+        "evidence_refs": [],
+        "notes": null
+      },
+      "compatibility_control": {
+        "status": "UNKNOWN",
+        "evidence_refs": [],
+        "notes": null
+      },
+      "unit_economics": {
+        "status": "UNKNOWN",
+        "evidence_refs": [],
+        "notes": null
+      },
+      "risk_readiness": {
+        "status": "UNKNOWN",
+        "evidence_refs": [],
+        "notes": null
+      }
+    }
+  }
+}

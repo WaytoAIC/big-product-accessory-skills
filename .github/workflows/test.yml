@@ -1,0 +1,23 @@
+name: test
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+        python: ["3.10", "3.12"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python3 big-product-accessory-operator/scripts/validate_skill.py --root big-product-accessory-operator --strict
+      - run: python3 scripts/run_tests.py
+      - run: ./install.sh --dest "$RUNNER_TEMP/agent-home"
+      - run: python3 big-product-accessory-operator/scripts/aba_weekly_radar.py radar --input examples/aba-demo-2026-W30.csv --week 2026-W30 --run-id DEMO --output-dir "$RUNNER_TEMP/demo"

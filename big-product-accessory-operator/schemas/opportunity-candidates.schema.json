@@ -1,0 +1,614 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://waytoaic.com/schemas/big-product-accessory-opportunity-candidates-v1.json",
+  "title": "Big Product Accessory Opportunity Candidates",
+  "description": "Stage 3 machine output for exactly one QualifiedAnchor. Relative paths are resolved from this batch file's directory. Each row is one concrete accessory Listing hypothesis; anchor candidates are never written here.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "run_id",
+    "route",
+    "source",
+    "marketplace",
+    "as_of",
+    "batch_scope",
+    "snapshot_path",
+    "snapshot_sha256",
+    "candidates"
+  ],
+  "properties": {
+    "contract_version": {
+      "const": "1.0.0"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "route": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 64,
+      "pattern": "^[^,，\\r\\n\\u0000-\\u001f]+$"
+    },
+    "source": {
+      "const": "Amazon ABA"
+    },
+    "marketplace": {
+      "const": "US"
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date"
+    },
+    "batch_scope": {
+      "const": "ONE_QUALIFIED_ANCHOR"
+    },
+    "snapshot_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "snapshot_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "candidates": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "$ref": "#/$defs/candidate"
+      }
+    }
+  },
+  "$defs": {
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "opportunity_id",
+        "decision_scope",
+        "qualified_anchor_ref",
+        "model_node_ids",
+        "scoring_provenance",
+        "anchor_product",
+        "accessory_keyword",
+        "niche",
+        "problem_and_scenario",
+        "compatibility_scope",
+        "value_mechanism",
+        "anchor_lifecycle_profile",
+        "official_accessory_gap",
+        "integration_surface",
+        "ecosystem_growth_signal",
+        "signal_summary",
+        "signal_evidence_ids",
+        "competitor_url",
+        "competitor_role",
+        "competitor_role_evidence_ids",
+        "monthly_sales",
+        "research_decision",
+        "score",
+        "coverage",
+        "confidence",
+        "initial_risks",
+        "next_validation",
+        "human_confirmation"
+      ],
+      "properties": {
+        "opportunity_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "decision_scope": {
+          "const": "ecosystem"
+        },
+        "qualified_anchor_ref": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "qualified_anchor_id",
+            "artifact_path",
+            "sha256",
+            "qualified_decision",
+            "score",
+            "coverage"
+          ],
+          "properties": {
+            "qualified_anchor_id": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            },
+            "artifact_path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "qualified_decision": {
+              "const": "ADVANCE"
+            },
+            "score": {
+              "type": "number",
+              "minimum": 75,
+              "maximum": 100
+            },
+            "coverage": {
+              "type": "number",
+              "minimum": 80,
+              "maximum": 100
+            }
+          }
+        },
+        "model_node_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          }
+        },
+        "scoring_provenance": {
+          "$ref": "#/$defs/scoringProvenance"
+        },
+        "anchor_product": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "anchor_id",
+            "name",
+            "brand",
+            "series",
+            "model",
+            "market_type",
+            "anchor_asin_status",
+            "anchor_asins"
+          ],
+          "properties": {
+            "anchor_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "name": {
+              "type": "string",
+              "minLength": 2
+            },
+            "brand": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "series": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "model": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "market_type": {
+              "enum": [
+                "AMAZON_NATIVE",
+                "HYBRID",
+                "EXTERNAL"
+              ]
+            },
+            "anchor_asin_status": {
+              "enum": [
+                "KNOWN",
+                "UNKNOWN",
+                "NOT_APPLICABLE"
+              ]
+            },
+            "anchor_asins": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Z0-9]{10}$"
+              }
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "anchor_asin_status": {
+                    "const": "KNOWN"
+                  }
+                },
+                "required": [
+                  "anchor_asin_status"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "anchor_asins": {
+                    "minItems": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "anchor_asin_status": {
+                    "enum": [
+                      "UNKNOWN",
+                      "NOT_APPLICABLE"
+                    ]
+                  }
+                },
+                "required": [
+                  "anchor_asin_status"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "anchor_asins": {
+                    "maxItems": 0
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "accessory_keyword": {
+          "type": "string",
+          "minLength": 2
+        },
+        "niche": {
+          "type": "string",
+          "minLength": 2
+        },
+        "problem_and_scenario": {
+          "type": "string",
+          "minLength": 8
+        },
+        "compatibility_scope": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "value_mechanism": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "FUNCTION_ENHANCEMENT",
+              "PERSONALIZATION",
+              "PROTECTION",
+              "PAIN_RELIEF",
+              "REPLACEMENT_REPAIR",
+              "STORAGE_CONVENIENCE"
+            ]
+          }
+        },
+        "anchor_lifecycle_profile": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "evidence_ids"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "ACTIVE",
+                "MATURE",
+                "DECLINING",
+                "UNKNOWN"
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "official_accessory_gap": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "evidence_ids"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "SUPPORTED",
+                "NOT_SUPPORTED",
+                "UNKNOWN"
+              ]
+            },
+            "evidence_ids": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "integration_surface": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "ecosystem_growth_signal": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "diagnostic_only",
+            "evidence_ids"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "GROWING",
+                "STABLE",
+                "DECLINING",
+                "UNKNOWN"
+              ]
+            },
+            "diagnostic_only": {
+              "const": true
+            },
+            "evidence_ids": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "signal_summary": {
+          "type": "string",
+          "minLength": 8
+        },
+        "signal_evidence_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "competitor_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^https://(?:www\\.)?amazon\\.com/(?:dp|gp/product)/[A-Za-z0-9]{10}(?:[/?#].*)?$"
+        },
+        "competitor_role": {
+          "enum": [
+            "ACCESSORY",
+            "NONE"
+          ]
+        },
+        "competitor_role_evidence_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "monthly_sales": {
+          "const": null
+        },
+        "research_decision": {
+          "enum": [
+            "ADVANCE",
+            "HOLD",
+            "NO_GO"
+          ]
+        },
+        "score": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "coverage": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "confidence": {
+          "enum": [
+            "HIGH",
+            "MEDIUM",
+            "LOW"
+          ]
+        },
+        "initial_risks": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "next_validation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "human_confirmation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "confirmed_by",
+            "confirmed_at"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "PENDING",
+                "CONFIRMED",
+                "REJECTED"
+              ]
+            },
+            "confirmed_by": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "confirmed_at": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "CONFIRMED"
+                  }
+                },
+                "required": [
+                  "status"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "confirmed_by": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "confirmed_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  }
+                },
+                "required": [
+                  "confirmed_by",
+                  "confirmed_at"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "competitor_url": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "competitor_url"
+            ]
+          },
+          "then": {
+            "properties": {
+              "competitor_role": {
+                "const": "ACCESSORY"
+              },
+              "competitor_role_evidence_ids": {
+                "minItems": 1
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "competitor_role": {
+                "const": "NONE"
+              },
+              "competitor_role_evidence_ids": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "scoringProvenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "input_path",
+        "input_sha256",
+        "result_path",
+        "result_sha256",
+        "run_id",
+        "opportunity_id",
+        "decision_scope",
+        "decision"
+      ],
+      "properties": {
+        "input_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "input_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "result_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "result_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "opportunity_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "decision_scope": {
+          "const": "ecosystem"
+        },
+        "decision": {
+          "enum": [
+            "ADVANCE",
+            "HOLD",
+            "NO_GO"
+          ]
+        }
+      }
+    }
+  }
+}

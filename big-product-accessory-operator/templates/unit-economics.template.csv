@@ -1,0 +1,1 @@
+opportunity_id,hypothesis_id,evidence_id,sku_id,marketplace,scenario,record_type,line_item,amount_original,currency_original,fx_rate_to_decision,fx_source,fx_as_of,amount_decision,decision_currency,quantity,allocation_units,unit_basis,formula,assumption_status,evidence_ids,unknown_reason,limitations,confidence,owner,review_date

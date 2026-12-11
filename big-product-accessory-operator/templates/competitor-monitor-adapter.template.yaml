@@ -1,0 +1,102 @@
+{
+  "task_id": "{{task_id}}",
+  "enabled": false,
+  "priority": 50,
+  "marketplace": "{{marketplace}}",
+  "monitor_type": "multi-asin",
+  "targets": {
+    "asins": [
+      "{{asin_1}}",
+      "{{asin_2}}"
+    ]
+  },
+  "mcp": "sellersprite-mcp",
+  "cadences": [
+    "daily",
+    "weekly"
+  ],
+  "comparison": {
+    "daily_lookback_days": 1,
+    "weekly_lookback_days": 7
+  },
+  "outputs": {
+    "daily_doc": "docs/{{task_id}}-daily.md",
+    "weekly_doc": "docs/{{task_id}}-weekly.md",
+    "snapshot_dir": "snapshots/{{task_id}}"
+  },
+  "memory": {
+    "enabled": false,
+    "recent_daily_reports": 7,
+    "recent_weekly_reports": 4,
+    "signal_confirmation_threshold": 3,
+    "hypothesis_review_cadence": "weekly",
+    "rolling_memory_doc": "memory/{{task_id}}/rolling-memory.md",
+    "signal_ledger": "memory/{{task_id}}/signal-ledger.jsonl",
+    "hypotheses_doc": "memory/{{task_id}}/hypotheses.yaml"
+  },
+  "analysis_layers": [
+    "monitoring"
+  ],
+  "focus": [
+    "price",
+    "coupon",
+    "sales",
+    "bsr",
+    "rating",
+    "review",
+    "traffic",
+    "keyword"
+  ],
+  "notes": "Disabled handoff for {{hero_product}}. Review targets, MCP, cadence and authorization before enabling.",
+  "integration_metadata": {
+    "contract_version": "3.0.0",
+    "downstream_skill": "amazon-competitor-monitor",
+    "downstream_contract_version": "task-schema-2026-07-17",
+    "contract_checked_as_of": "2026-07-17",
+    "opportunity_id": "{{opportunity_id}}",
+    "hypothesis_id": null,
+    "sku_id": null,
+    "currency": "{{currency}}",
+    "as_of": "{{as_of}}",
+    "timezone": "{{timezone}}",
+    "owner": "{{owner}}",
+    "review_date": "{{review_date}}",
+    "external_action_status": "NOT_AUTHORIZED",
+    "adapter_may_assign_decision": false,
+    "evidence_projection_required_fields": [
+      "opportunity_id",
+      "hypothesis_id",
+      "evidence_id",
+      "sku_id",
+      "claim_id",
+      "claim_type",
+      "statement",
+      "evidence_level",
+      "evidence_type",
+      "source_family",
+      "source_name",
+      "independence_key",
+      "origin_system",
+      "provider_adapter",
+      "observation_id",
+      "stage_allocation",
+      "market_evidence_eligible",
+      "marketplace",
+      "entity_or_query",
+      "published_at",
+      "observed_at",
+      "verified_at",
+      "retrieved_at",
+      "as_of",
+      "sample_size",
+      "method",
+      "locator",
+      "citation",
+      "raw_reference",
+      "limitations",
+      "confidence",
+      "conflict_group_id",
+      "conflict_status"
+    ]
+  }
+}

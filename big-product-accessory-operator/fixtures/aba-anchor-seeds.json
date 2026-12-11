@@ -1,0 +1,1029 @@
+{
+  "fixture_version": "1.0.0",
+  "fixture_name": "aba-anchor-discovery-seeds",
+  "marketplace": "US",
+  "purpose": "Discovery prompts and regression fixtures only. These records are not observations, market evidence, scores, recommendations, or current product conclusions.",
+  "fixture_defaults": {
+    "usage": "SEED_ONLY",
+    "evidence_level": "E0",
+    "claim_type": "HYPOTHESIS",
+    "stage_allocation": "DISCOVERY_ONLY",
+    "market_evidence_eligible": false,
+    "origin_system": "seed_reference_fixture",
+    "provider_adapter": "bundled_seed_fixture",
+    "recurrence_eligible": false,
+    "machine_candidate_eligible": false,
+    "review_batch_eligible": false
+  },
+  "html_seed_count": 9,
+  "anchor_seeds": [
+    {
+      "seed_id": "seed-html-iphone-15",
+      "source_kind": "HTML_METHOD_SOURCE",
+      "source_reference": "historical-method-notes#high-potential-categories",
+      "entity_id": "iphone-15",
+      "entity_type": "phone",
+      "aliases": [
+        "Apple iPhone 15",
+        "iPhone 15"
+      ],
+      "required_boundary_fields": [
+        "model",
+        "body_dimensions",
+        "region"
+      ],
+      "model_tree": {
+        "tree_version": "1.0.0",
+        "root_node_ids": [
+          "iphone-15-family"
+        ],
+        "nodes": [
+          {
+            "node_id": "iphone-15-family",
+            "parent_node_id": null,
+            "node_type": "SERIES",
+            "canonical_name": "Apple iPhone 15 family",
+            "aliases": [
+              "Apple iPhone 15 family"
+            ],
+            "attributes": [],
+            "compatibility_status": "BOUNDARY_ONLY",
+            "evidence_refs": [
+              "SEED_ONLY:html-iphone-15"
+            ]
+          },
+          {
+            "node_id": "iphone-15",
+            "parent_node_id": "iphone-15-family",
+            "node_type": "MODEL",
+            "canonical_name": "Apple iPhone 15",
+            "aliases": [
+              "Apple iPhone 15",
+              "iPhone 15"
+            ],
+            "attributes": [],
+            "compatibility_status": "BOUNDARY_ONLY",
+            "evidence_refs": [
+              "SEED_ONLY:html-iphone-15"
+            ]
+          },
+          {
+            "node_id": "iphone-15-plus",
+            "parent_node_id": "iphone-15-family",
+            "node_type": "MODEL",
+            "canonical_name": "Apple iPhone 15 Plus",
+            "aliases": [
+              "Apple iPhone 15 Plus",
+              "iPhone 15 Plus"
+            ],
+            "attributes": [],
+            "compatibility_status": "BOUNDARY_ONLY",
+            "evidence_refs": [
+              "SEED_ONLY:html-iphone-15"
+            ]
+          },
+          {
+            "node_id": "iphone-15-pro",
+            "parent_node_id": "iphone-15-family",
+            "node_type": "MODEL",
+            "canonical_name": "Apple iPhone 15 Pro",
+            "aliases": [
+              "Apple iPhone 15 Pro",
+              "iPhone 15 Pro"
+            ],
+            "attributes": [],
+            "compatibility_status": "BOUNDARY_ONLY",
+            "evidence_refs": [
+              "SEED_ONLY:html-iphone-15"
+            ]
+          },
+          {
+            "node_id": "iphone-15-pro-max",
+            "parent_node_id": "iphone-15-family",
+            "node_type": "MODEL",
+            "canonical_name": "Apple iPhone 15 Pro Max",
+            "aliases": [
+              "Apple iPhone 15 Pro Max",
+              "iPhone 15 Pro Max"
+            ],
+            "attributes": [],
+            "compatibility_status": "BOUNDARY_ONLY",
+            "evidence_refs": [
+              "SEED_ONLY:html-iphone-15"
+            ]
+          }
+        ],
+        "compatibility_dimensions": [
+          "MODEL",
+          "SIZE",
+          "REGION"
+        ],
+        "resolution_notes": [
+          "Seed-only parser tree; body dimensions and regional hardware require official verification."
+        ]
+      },
+      "anchor": {
+        "name": "Apple iPhone 15",
+        "brand": "Apple",
+        "series": "iPhone 15",
+        "model": null,
+        "platform": null,
+        "compatibility_scope": [
+          "Exact iPhone 15 family member and regional hardware remain unresolved"
+        ]
+      },
+      "suggested_accessory_context": [
+        "case or screen protection",
+        "wireless charging",
+        "MagSafe-compatible accessory"
+      ],
+      "usage": "SEED_ONLY",
+      "evidence_level": "E0",
+      "stage_allocation": "DISCOVERY_ONLY",
+      "market_evidence_eligible": false
+    },
+    {
+      "seed_id": "seed-html-tesla-model-3",
+      "source_kind": "HTML_METHOD_SOURCE",
+      "source_reference": "historical-method-notes#high-potential-categories",
+      "entity_id": "tesla-model-3",
+      "entity_type": "vehicle",
+      "aliases": [
+        "Tesla Model 3",
+        "Model 3 Tesla"
+      ],
+      "required_boundary_fields": [
+        "model_year",
+        "refresh_generation",
+        "region",
+        "trim_when_relevant"
+      ],
+      "anchor": {
+        "name": "Tesla Model 3",
+        "brand": "Tesla",
+        "series": "Model 3",
+        "model": "Model 3",
+        "platform": null,
+        "compatibility_scope": [
+          "Model year, trim, region, and refresh generation remain unresolved"
+        ]
+      },
+      "suggested_accessory_context": [
+        "floor mat",
+        "center-console organizer",
+        "charging accessory"
+      ],
+      "usage": "SEED_ONLY",
+      "evidence_level": "E0",
+      "stage_allocation": "DISCOVERY_ONLY",
+      "market_evidence_eligible": false
+    },
+    {
+      "seed_id": "seed-html-tesla-model-y",
+      "source_kind": "HTML_METHOD_SOURCE",
+      "source_reference": "historical-method-notes#high-potential-categories",
+      "entity_id": "tesla-model-y",
+      "entity_type": "vehicle",
+      "aliases": [
+        "Tesla Model Y",
+        "Model Y Tesla"
+      ],
+      "required_boundary_fields": [
+        "model_year",
+        "refresh_generation",
+        "region",
+        "trim_when_relevant"
+      ],
+      "anchor": {
+        "name": "Tesla Model Y",
+        "brand": "Tesla",
+        "series": "Model Y",
+        "model": "Model Y",
+        "platform": null,
+        "compatibility_scope": [
+          "Model year, trim, region, and refresh generation remain unresolved"
+        ]
+      },
+      "suggested_accessory_context": [
+        "floor mat",
+        "center-console organizer",
+        "charging accessory"
+      ],
+      "usage": "SEED_ONLY",
+      "evidence_level": "E0",
+      "stage_allocation": "DISCOVERY_ONLY",
+      "market_evidence_eligible": false
+    },
+    {
+      "seed_id": "seed-html-stanley-quencher",
+      "source_kind": "HTML_METHOD_SOURCE",
+      "source_reference": "historical-method-notes#high-potential-categories",
+      "entity_id": "stanley-quencher",
+      "entity_type": "drinkware",
+      "aliases": [
+        "Stanley Quencher",
+        "Stanley Cup"
+      ],
+      "required_boundary_fields": [
+        "capacity",
+        "lid_generation",
+        "structure_generation"
+      ],
+      "model_tree": {
+        "tree_version": "1.0.0",
+        "root_node_ids": [
+          "stanley-quencher"
+        ],
+        "nodes": [
+          {
+            "node_id": "stanley-quencher",
+            "parent_node_id": null,
+            "node_type": "SERIES",
+            "canonical_name": "Stanley Quencher",
+            "aliases": [
+              "Stanley Quencher",
+              "Stanley Cup"
+            ],
+            "attributes": [],
+            "compatibility_status": "BOUNDARY_ONLY",
+            "evidence_refs": [
+              "SEED_ONLY:html-stanley-quencher"
+            ]
+          }
+        ],
+        "compatibility_dimensions": [
+          "CAPACITY",
+          "GENERATION",
+          "INTERFACE"
+        ],
+        "resolution_notes": [
+          "Capacity, lid generation, and structure generation must be resolved from official specifications."
+        ]
+      },
+      "anchor": {
+        "name": "Stanley Quencher",
+        "brand": "Stanley",
+        "series": "Quencher",
+        "model": null,
+        "platform": null,
+        "compatibility_scope": [
+          "Exact Quencher model, capacity, lid generation, and dimensions remain unresolved"
+        ]
+      },
+      "suggested_accessory_context": [
+        "straw cover",
+        "cup sleeve",
+        "personalization accessory"
+      ],
+      "usage": "SEED_ONLY",
+      "evidence_level": "E0",
+      "stage_allocation": "DISCOVERY_ONLY",
+      "market_evidence_eligible": false
+    },
+    {
+      "seed_id": "seed-html-ninja-af400",
+      "source_kind": "HTML_METHOD_SOURCE",
+      "source_reference": "historical-method-notes#high-potential-categories",
+      "entity_id": "ninja-af400",
+      "entity_type": "appliance",
+      "aliases": [
+        "Ninja AF400",
+        "Ninja Foodi AF400"
+      ],
+      "required_boundary_fields": [
+        "regional_sku",
+        "capacity",
+        "dual_basket_dimensions"
+      ],
+      "marketplace_constraints": {
+        "US": {
+          "action": "HOLD",
+          "reason": "OFFICIAL_US_MODEL_MATCH_REQUIRED"
+        }
+      },
+      "model_tree": {
+        "tree_version": "1.0.0",
+        "root_node_ids": [
+          "ninja-af400"
+        ],
+        "nodes": [
+          {
+            "node_id": "ninja-af400",
+            "parent_node_id": null,
+            "node_type": "MODEL",
+            "canonical_name": "Ninja AF400",
+            "aliases": [
+              "Ninja AF400",
+              "Ninja Foodi AF400"
+            ],
+            "attributes": [],
+            "compatibility_status": "BOUNDARY_ONLY",
+            "evidence_refs": [
+              "SEED_ONLY:html-ninja-af400"
+            ]
+          }
+        ],
+        "compatibility_dimensions": [
+          "MODEL",
+          "CAPACITY",
+          "REGION",
+          "HARDWARE_FORM"
+        ],
+        "resolution_notes": [
+          "US routing remains on HOLD until the regional SKU and basket dimensions are matched to an official US model."
+        ]
+      },
+      "anchor": {
+        "name": "Ninja AF400",
+        "brand": "Ninja",
+        "series": "Foodi",
+        "model": "AF400",
+        "platform": null,
+        "compatibility_scope": [
+          "US variant, basket dimensions, and revision remain unresolved"
+        ]
+      },
+      "suggested_accessory_context": [
+        "rack",
+        "tray",
+        "silicone liner"
+      ],
+      "usage": "SEED_ONLY",
+      "evidence_level": "E0",
+      "stage_allocation": "DISCOVERY_ONLY",
+      "market_evidence_eligible": false
+    },
+    {
+      "seed_id": "seed-html-playstation-5",
+      "source_kind": "HTML_METHOD_SOURCE",
+      "source_reference": "historical-method-notes#high-potential-categories",
+      "entity_id": "playstation-5",
+      "entity_type": "game_console",
+      "aliases": [
+        "Sony PlayStation 5",
+        "PlayStation 5",
+        "PS5"
+      ],
+      "required_boundary_fields": [
+        "hardware_generation",
+        "drive_configuration",
+        "region"
+      ],
+      "model_tree": {
+        "tree_version": "1.0.0",
+        "root_node_ids": [
+          "playstation-5"
+        ],
+        "nodes": [
+          {
+            "node_id": "playstation-5",
+            "parent_node_id": null,
+            "node_type": "PLATFORM",
+            "canonical_name": "Sony PlayStation 5",
+            "aliases": [
+              "Sony PlayStation 5",
+              "PlayStation 5",
+              "PS5"
+            ],
+            "attributes": [],
+            "compatibility_status": "BOUNDARY_ONLY",
+            "evidence_refs": [
+              "SEED_ONLY:html-playstation-5"
+            ]
+          },
+          {
+            "node_id": "playstation-5-original-disc",
+            "parent_node_id": "playstation-5",
+            "node_type": "VARIANT",
+            "canonical_name": "PlayStation 5 Original Disc",
+            "aliases": [
+              "PS5 Original Disc",
+              "PlayStation 5 Original Disc"
+            ],
+            "attributes": [],
+            "compatibility_status": "BOUNDARY_ONLY",
+            "evidence_refs": [
+              "SEED_ONLY:html-playstation-5"
+            ]
+          },
+          {
+            "node_id": "playstation-5-original-digital",
+            "parent_node_id": "playstation-5",
+            "node_type": "VARIANT",
+            "canonical_name": "PlayStation 5 Original Digital",
+            "aliases": [
+              "PS5 Original Digital",
+              "PlayStation 5 Original Digital"
+            ],
+            "attributes": [],
+            "compatibility_status": "BOUNDARY_ONLY",
+            "evidence_refs": [
+              "SEED_ONLY:html-playstation-5"
+            ]
+          },
+          {
+            "node_id": "playstation-5-slim-disc",
+            "parent_node_id": "playstation-5",
+            "node_type": "VARIANT",
+            "canonical_name": "PlayStation 5 Slim Disc",
+            "aliases": [
+              "PS5 Slim Disc",
+              "PlayStation 5 Slim Disc"
+            ],
+            "attributes": [],
+            "compatibility_status": "BOUNDARY_ONLY",
+            "evidence_refs": [
+              "SEED_ONLY:html-playstation-5"
+            ]
+          },
+          {
+            "node_id": "playstation-5-slim-digital",
+            "parent_node_id": "playstation-5",
+            "node_type": "VARIANT",
+            "canonical_name": "PlayStation 5 Slim Digital",
+            "aliases": [
+              "PS5 Slim Digital",
+              "PlayStation 5 Slim Digital"
+            ],
+            "attributes": [],
+            "compatibility_status": "BOUNDARY_ONLY",
+            "evidence_refs": [
+              "SEED_ONLY:html-playstation-5"
+            ]
+          },
+          {
+            "node_id": "playstation-5-pro",
+            "parent_node_id": "playstation-5",
+            "node_type": "GENERATION",
+            "canonical_name": "PlayStation 5 Pro",
+            "aliases": [
+              "PS5 Pro",
+              "PlayStation 5 Pro"
+            ],
+            "attributes": [],
+            "compatibility_status": "BOUNDARY_ONLY",
+            "evidence_refs": [
+              "SEED_ONLY:html-playstation-5"
+            ]
+          }
+        ],
+        "compatibility_dimensions": [
+          "GENERATION",
+          "HARDWARE_FORM",
+          "EDITION",
+          "REGION"
+        ],
+        "resolution_notes": [
+          "Seed-only parser tree; official regional hardware identifiers still require verification."
+        ]
+      },
+      "anchor": {
+        "name": "Sony PlayStation 5",
+        "brand": "Sony",
+        "series": "PlayStation 5",
+        "model": null,
+        "platform": "PlayStation 5",
+        "compatibility_scope": [
+          "Original, Slim, Disc, and Digital hardware variants remain unresolved"
+        ]
+      },
+      "suggested_accessory_context": [
+        "controller accessory",
+        "charging dock",
+        "cooling or display stand"
+      ],
+      "usage": "SEED_ONLY",
+      "evidence_level": "E0",
+      "stage_allocation": "DISCOVERY_ONLY",
+      "market_evidence_eligible": false
+    },
+    {
+      "seed_id": "seed-html-xbox-series-x",
+      "source_kind": "HTML_METHOD_SOURCE",
+      "source_reference": "historical-method-notes#high-potential-categories",
+      "entity_id": "xbox-series-x",
+      "entity_type": "game_console",
+      "aliases": [
+        "Microsoft Xbox Series X",
+        "Xbox Series X"
+      ],
+      "required_boundary_fields": [
+        "hardware_generation",
+        "physical_form",
+        "region"
+      ],
+      "anchor": {
+        "name": "Microsoft Xbox Series X",
+        "brand": "Microsoft",
+        "series": "Xbox Series",
+        "model": "Xbox Series X",
+        "platform": "Xbox Series X",
+        "compatibility_scope": [
+          "Hardware revision, storage configuration, and region remain unresolved"
+        ]
+      },
+      "suggested_accessory_context": [
+        "controller accessory",
+        "charging dock",
+        "headset accessory"
+      ],
+      "usage": "SEED_ONLY",
+      "evidence_level": "E0",
+      "stage_allocation": "DISCOVERY_ONLY",
+      "market_evidence_eligible": false
+    },
+    {
+      "seed_id": "seed-golden-xbox-series-s",
+      "source_kind": "GOLDEN_MODEL_FIXTURE",
+      "source_reference": "Regression fixture for Xbox Series X/S entity separation",
+      "entity_id": "xbox-series-s",
+      "entity_type": "game_console",
+      "aliases": [
+        "Microsoft Xbox Series S",
+        "Xbox Series S"
+      ],
+      "required_boundary_fields": [
+        "hardware_generation",
+        "physical_form",
+        "region"
+      ],
+      "preserve_distinct_entity": true,
+      "anchor": {
+        "name": "Microsoft Xbox Series S",
+        "brand": "Microsoft",
+        "series": "Xbox Series",
+        "model": "Xbox Series S",
+        "platform": "Xbox Series S",
+        "compatibility_scope": [
+          "Hardware revision, storage configuration, and region remain unresolved"
+        ]
+      },
+      "suggested_accessory_context": [
+        "controller accessory",
+        "charging dock",
+        "headset accessory"
+      ],
+      "usage": "SEED_ONLY",
+      "evidence_level": "E0",
+      "stage_allocation": "DISCOVERY_ONLY",
+      "market_evidence_eligible": false
+    },
+    {
+      "seed_id": "seed-golden-sony-a6700",
+      "source_kind": "GOLDEN_MODEL_FIXTURE",
+      "source_reference": "Regression fixture for concrete Sony Alpha body parsing",
+      "entity_id": "sony-alpha-a6700",
+      "entity_type": "camera_body",
+      "aliases": [
+        "Sony Alpha A6700",
+        "Sony A6700"
+      ],
+      "required_boundary_fields": [
+        "generation",
+        "region"
+      ],
+      "preserve_distinct_entity": true,
+      "anchor": {
+        "name": "Sony Alpha A6700",
+        "brand": "Sony",
+        "series": "Alpha",
+        "model": "A6700",
+        "platform": "Sony E-mount",
+        "compatibility_scope": [
+          "Body generation and region remain unresolved"
+        ]
+      },
+      "suggested_accessory_context": [
+        "camera cage",
+        "screen protection",
+        "mounting accessory"
+      ],
+      "usage": "SEED_ONLY",
+      "evidence_level": "E0",
+      "stage_allocation": "DISCOVERY_ONLY",
+      "market_evidence_eligible": false
+    },
+    {
+      "seed_id": "seed-golden-sony-a7r-v",
+      "source_kind": "GOLDEN_MODEL_FIXTURE",
+      "source_reference": "Regression fixture for concrete Sony Alpha body parsing",
+      "entity_id": "sony-alpha-a7r-v",
+      "entity_type": "camera_body",
+      "aliases": [
+        "Sony Alpha A7R V",
+        "Sony A7R V"
+      ],
+      "required_boundary_fields": [
+        "generation",
+        "region"
+      ],
+      "preserve_distinct_entity": true,
+      "anchor": {
+        "name": "Sony Alpha A7R V",
+        "brand": "Sony",
+        "series": "Alpha",
+        "model": "A7R V",
+        "platform": "Sony E-mount",
+        "compatibility_scope": [
+          "Body generation and region remain unresolved"
+        ]
+      },
+      "suggested_accessory_context": [
+        "camera cage",
+        "screen protection",
+        "mounting accessory"
+      ],
+      "usage": "SEED_ONLY",
+      "evidence_level": "E0",
+      "stage_allocation": "DISCOVERY_ONLY",
+      "market_evidence_eligible": false
+    },
+    {
+      "seed_id": "seed-golden-canon-eos-r6-mark-ii",
+      "source_kind": "GOLDEN_MODEL_FIXTURE",
+      "source_reference": "Regression fixture for longest Canon EOS R body match",
+      "entity_id": "canon-eos-r6-mark-ii",
+      "entity_type": "camera_body",
+      "aliases": [
+        "Canon EOS R6 Mark II",
+        "Canon R6 Mark II"
+      ],
+      "required_boundary_fields": [
+        "generation",
+        "region"
+      ],
+      "preserve_distinct_entity": true,
+      "anchor": {
+        "name": "Canon EOS R6 Mark II",
+        "brand": "Canon",
+        "series": "EOS R",
+        "model": "R6 Mark II",
+        "platform": "Canon RF mount",
+        "compatibility_scope": [
+          "Body generation and region remain unresolved"
+        ]
+      },
+      "suggested_accessory_context": [
+        "camera cage",
+        "screen protection",
+        "mounting accessory"
+      ],
+      "usage": "SEED_ONLY",
+      "evidence_level": "E0",
+      "stage_allocation": "DISCOVERY_ONLY",
+      "market_evidence_eligible": false
+    },
+    {
+      "seed_id": "seed-html-sony-alpha",
+      "source_kind": "HTML_METHOD_SOURCE",
+      "source_reference": "historical-method-notes#high-potential-categories",
+      "entity_id": "sony-alpha",
+      "entity_type": "camera_ambiguous",
+      "aliases": [
+        "Sony Alpha",
+        "Sony E-mount"
+      ],
+      "required_boundary_fields": [
+        "specific_body_or_explicit_e_mount_platform",
+        "generation",
+        "region"
+      ],
+      "always_ambiguous": true,
+      "anchor": {
+        "name": "Sony Alpha camera system",
+        "brand": "Sony",
+        "series": "Alpha",
+        "model": null,
+        "platform": "Sony E-mount or A-mount unresolved",
+        "compatibility_scope": [
+          "Exact camera body, mount, generation, and dimensions remain unresolved"
+        ]
+      },
+      "suggested_accessory_context": [
+        "filter or lens accessory",
+        "microphone",
+        "camera cage"
+      ],
+      "usage": "SEED_ONLY",
+      "evidence_level": "E0",
+      "stage_allocation": "DISCOVERY_ONLY",
+      "market_evidence_eligible": false
+    },
+    {
+      "seed_id": "seed-html-canon-eos-r",
+      "source_kind": "HTML_METHOD_SOURCE",
+      "source_reference": "historical-method-notes#high-potential-categories",
+      "entity_id": "canon-eos-r",
+      "entity_type": "camera_ambiguous",
+      "aliases": [
+        "Canon EOS R",
+        "EOS R",
+        "Canon RF mount"
+      ],
+      "required_boundary_fields": [
+        "specific_body_or_explicit_eos_r_rf_system",
+        "generation",
+        "region"
+      ],
+      "always_ambiguous": true,
+      "anchor": {
+        "name": "Canon EOS R camera system",
+        "brand": "Canon",
+        "series": "EOS R",
+        "model": null,
+        "platform": "Canon RF mount",
+        "compatibility_scope": [
+          "Exact camera body, generation, and dimensions remain unresolved"
+        ]
+      },
+      "suggested_accessory_context": [
+        "filter or lens accessory",
+        "microphone",
+        "camera cage"
+      ],
+      "usage": "SEED_ONLY",
+      "evidence_level": "E0",
+      "stage_allocation": "DISCOVERY_ONLY",
+      "market_evidence_eligible": false
+    },
+    {
+      "seed_id": "seed-plan-ray-ban-meta",
+      "source_kind": "USER_PLAN_EXAMPLE",
+      "source_reference": "User-specified seed for ABA discovery design",
+      "entity_id": "ray-ban-meta",
+      "entity_type": "smart_glasses",
+      "aliases": [
+        "Ray-Ban Meta",
+        "Ray Ban Meta",
+        "Meta Glasses"
+      ],
+      "required_boundary_fields": [
+        "generation",
+        "frame_style",
+        "frame_size",
+        "region"
+      ],
+      "anchor": {
+        "name": "Ray-Ban Meta Smart Glasses",
+        "brand": "Ray-Ban Meta",
+        "series": "Smart Glasses",
+        "model": null,
+        "platform": null,
+        "compatibility_scope": [
+          "Frame style, size, generation, and charging-case version remain unresolved"
+        ]
+      },
+      "suggested_accessory_context": [
+        "protective storage",
+        "charging accessory",
+        "fit or comfort accessory"
+      ],
+      "usage": "SEED_ONLY",
+      "evidence_level": "E0",
+      "stage_allocation": "DISCOVERY_ONLY",
+      "market_evidence_eligible": false
+    },
+    {
+      "seed_id": "seed-plan-winnebago-revel-44e-2024",
+      "source_kind": "USER_PLAN_EXAMPLE",
+      "source_reference": "User-specified concrete RV seed for ABA discovery design",
+      "entity_id": "winnebago-revel-44e-2024",
+      "entity_type": "rv",
+      "aliases": [
+        "2024 Winnebago Revel 44E",
+        "Winnebago Revel 44E"
+      ],
+      "required_boundary_fields": [
+        "manufacturer",
+        "series",
+        "model_year",
+        "floorplan",
+        "chassis",
+        "region"
+      ],
+      "anchor": {
+        "name": "2024 Winnebago Revel 44E",
+        "brand": "Winnebago",
+        "series": "Revel",
+        "model": "44E",
+        "platform": "2024 model year recreational vehicle",
+        "compatibility_scope": [
+          "2024 Winnebago Revel 44E; exact chassis, option package, and installed dimensions still require verification"
+        ]
+      },
+      "suggested_accessory_context": [
+        "interior organization",
+        "storage protection",
+        "model-specific utility accessory"
+      ],
+      "usage": "SEED_ONLY",
+      "evidence_level": "E0",
+      "stage_allocation": "DISCOVERY_ONLY",
+      "market_evidence_eligible": false
+    }
+  ],
+  "golden_assertions": {
+    "seed-html-iphone-15": {
+      "expected_entities": [
+        "iPhone 15",
+        "iPhone 15 Plus",
+        "iPhone 15 Pro",
+        "iPhone 15 Pro Max"
+      ],
+      "required_boundary_fields": [
+        "model",
+        "body_dimensions",
+        "region"
+      ],
+      "must_expose_compatibility_gap": true
+    },
+    "seed-html-tesla-model-3": {
+      "must_not_merge_with": [
+        "seed-html-tesla-model-y"
+      ],
+      "required_boundary_fields": [
+        "model_year",
+        "refresh_generation",
+        "region",
+        "trim_when_relevant"
+      ]
+    },
+    "seed-html-tesla-model-y": {
+      "must_not_merge_with": [
+        "seed-html-tesla-model-3"
+      ],
+      "required_boundary_fields": [
+        "model_year",
+        "refresh_generation",
+        "region",
+        "trim_when_relevant"
+      ]
+    },
+    "seed-html-stanley-quencher": {
+      "required_boundary_fields": [
+        "capacity",
+        "lid_generation",
+        "structure_generation"
+      ],
+      "must_expose_compatibility_gap": true
+    },
+    "seed-html-ninja-af400": {
+      "required_boundary_fields": [
+        "regional_sku",
+        "capacity",
+        "dual_basket_dimensions"
+      ],
+      "marketplace_mismatch_action": "HOLD"
+    },
+    "seed-html-playstation-5": {
+      "expected_variants": [
+        "Original",
+        "Slim",
+        "Pro",
+        "Disc",
+        "Digital"
+      ],
+      "required_boundary_fields": [
+        "hardware_generation",
+        "drive_configuration",
+        "region"
+      ],
+      "must_expose_compatibility_gap": true
+    },
+    "seed-html-xbox-series-x": {
+      "must_not_merge_with": [
+        "Xbox Series S"
+      ],
+      "required_boundary_fields": [
+        "hardware_generation",
+        "physical_form",
+        "region"
+      ]
+    },
+    "seed-golden-xbox-series-s": {
+      "must_not_merge_with": [
+        "Xbox Series X"
+      ],
+      "compound_input": "Xbox Series X/S",
+      "expected_entity_id": "xbox-series-s"
+    },
+    "seed-golden-sony-a6700": {
+      "expected_entity_id": "sony-alpha-a6700",
+      "generic_parent_must_remain_ambiguous": true
+    },
+    "seed-golden-sony-a7r-v": {
+      "expected_entity_id": "sony-alpha-a7r-v",
+      "generic_parent_must_remain_ambiguous": true
+    },
+    "seed-golden-canon-eos-r6-mark-ii": {
+      "expected_entity_id": "canon-eos-r6-mark-ii",
+      "longest_alias_match_required": true,
+      "generic_parent_must_remain_ambiguous": true
+    },
+    "seed-html-sony-alpha": {
+      "required_resolution": "SPECIFIC_BODY_OR_EXPLICIT_E_MOUNT_PLATFORM",
+      "direct_identity_gate_allowed": false
+    },
+    "seed-html-canon-eos-r": {
+      "required_resolution": "SPECIFIC_BODY_OR_EXPLICIT_EOS_R_RF_SYSTEM",
+      "must_trigger_ambiguity": true
+    },
+    "seed-plan-ray-ban-meta": {
+      "required_boundary_fields": [
+        "generation",
+        "frame_style",
+        "frame_size",
+        "region"
+      ]
+    },
+    "seed-plan-winnebago-revel-44e-2024": {
+      "required_boundary_fields": [
+        "manufacturer",
+        "series",
+        "model_year",
+        "floorplan",
+        "chassis",
+        "region"
+      ],
+      "expected_discovery_channel_for_compatible_term": "REVERSE_COMPATIBILITY"
+    }
+  },
+  "forbidden_html_metrics": [
+    "35/25/25/15",
+    "accessory_potential_index",
+    "future_trend_percentages",
+    "NIQ 2025 without report title and locator"
+  ],
+  "negative_fixtures": [
+    {
+      "fixture_id": "negative-generic-smartphones",
+      "input": "high-end smartphones",
+      "expected_result": "REJECT_GENERIC_CATEGORY",
+      "reason": "No brand, series, model, platform, generation, or compatibility boundary.",
+      "usage": "SEED_ONLY",
+      "evidence_level": "E0",
+      "stage_allocation": "DISCOVERY_ONLY",
+      "market_evidence_eligible": false
+    },
+    {
+      "fixture_id": "negative-generic-electric-vehicles",
+      "input": "high-performance electric vehicles",
+      "expected_result": "REJECT_GENERIC_CATEGORY",
+      "reason": "A vehicle category cannot establish model year, trim, region, or fitment.",
+      "usage": "SEED_ONLY",
+      "evidence_level": "E0",
+      "stage_allocation": "DISCOVERY_ONLY",
+      "market_evidence_eligible": false
+    },
+    {
+      "fixture_id": "negative-generic-game-consoles",
+      "input": "mainstream game consoles",
+      "expected_result": "REJECT_GENERIC_CATEGORY",
+      "reason": "The category does not resolve a platform or hardware generation.",
+      "usage": "SEED_ONLY",
+      "evidence_level": "E0",
+      "stage_allocation": "DISCOVERY_ONLY",
+      "market_evidence_eligible": false
+    },
+    {
+      "fixture_id": "negative-generic-cameras",
+      "input": "professional and consumer cameras",
+      "expected_result": "REJECT_GENERIC_CATEGORY",
+      "reason": "The category does not resolve brand, body, mount, generation, or dimensions.",
+      "usage": "SEED_ONLY",
+      "evidence_level": "E0",
+      "stage_allocation": "DISCOVERY_ONLY",
+      "market_evidence_eligible": false
+    },
+    {
+      "fixture_id": "negative-generic-stand-mixers",
+      "input": "stand mixers",
+      "expected_result": "REJECT_GENERIC_CATEGORY",
+      "reason": "The category does not resolve brand, model, bowl size, attachment interface, or region.",
+      "usage": "SEED_ONLY",
+      "evidence_level": "E0",
+      "stage_allocation": "DISCOVERY_ONLY",
+      "market_evidence_eligible": false
+    },
+    {
+      "fixture_id": "negative-generic-drones",
+      "input": "drones",
+      "expected_result": "REJECT_GENERIC_CATEGORY",
+      "reason": "The category does not resolve brand, model, generation, battery, or airframe.",
+      "usage": "SEED_ONLY",
+      "evidence_level": "E0",
+      "stage_allocation": "DISCOVERY_ONLY",
+      "market_evidence_eligible": false
+    },
+    {
+      "fixture_id": "negative-generic-strollers",
+      "input": "strollers",
+      "expected_result": "REJECT_GENERIC_CATEGORY",
+      "reason": "The category does not resolve brand, model, generation, attachment points, or region.",
+      "usage": "SEED_ONLY",
+      "evidence_level": "E0",
+      "stage_allocation": "DISCOVERY_ONLY",
+      "market_evidence_eligible": false
+    }
+  ]
+}
